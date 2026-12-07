@@ -36,12 +36,14 @@ export function ContactProvider({
   const [isOpen, setIsOpen] = useState(false);
   const [hasLoadedDialog, setHasLoadedDialog] = useState(false);
   const [initialSubject, setInitialSubject] = useState("");
+  const [sessionId, setSessionId] = useState(0);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const openContact = useCallback((options?: OpenContactOptions) => {
     lastTriggerRef.current =
       options?.trigger ?? (document.activeElement as HTMLElement | null);
     setInitialSubject(options?.subject ?? "");
+    setSessionId((prev) => prev + 1);
     setHasLoadedDialog(true);
     setIsOpen(true);
   }, []);
@@ -60,6 +62,7 @@ export function ContactProvider({
       {hasLoadedDialog ? (
         <LazyContactDialog
           isOpen={isOpen}
+          sessionId={sessionId}
           initialSubject={initialSubject}
           contactEmail={contactEmail}
           turnstileSiteKey={turnstileSiteKey}
