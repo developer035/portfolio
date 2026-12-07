@@ -40,7 +40,7 @@ export function MaybeLink({
         aria-disabled="true"
         aria-label={ariaLabel}
         title={unconfiguredTitle}
-        className={`cursor-not-allowed opacity-55 ${className} ${inertClassName}`.trim()}
+        className={`cursor-not-allowed text-[var(--text-inert)] ${className} ${inertClassName}`.trim()}
       >
         {children}
       </span>

@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react", "simple-icons"],
+  },
   turbopack: {
     rules: {
       "*.css": {
