@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Hack The Winter",
+    "detail": "1st Prize (National), Team Swastik, Ratelift",
+    "highlight": true,
+    "icon": "trophy"
+  },
+  {
+    "title": "SIH 2025",
+    "detail": "Finalist, Telemedicine",
+    "year": 2025,
+    "highlight": false,
+    "icon": "medal"
+  },
+  {
+    "title": "Hackzilla 2025",
+    "year": 2025,
+    "highlight": false,
+    "icon": "award"
+  },
+  {
+    "title": "GAMEDEON GameJam 2025",
+    "year": 2025,
+    "highlight": false,
+    "icon": "award"
+  }
+]

@@ -1,0 +1,161 @@
+import { z } from "zod";
+
+const optionalUrlSchema = z.union([
+  z.literal(""),
+  z
+    .string()
+    .trim()
+    .url("Must be a full valid URL (including https://)")
+    .refine((value) => value.startsWith("https://") || value.startsWith("http://"), {
+      message: "URL must start with https:// or http://",
+    }),
+]);
+
+const optionalAssetPathSchema = z.union([
+  z.literal(""),
+  z.string().trim().min(1),
+]);
+
+const envBooleanSchema = z
+  .union([z.boolean(), z.enum(["true", "false", "1", "0", ""])])
+  .transform((value) => value === true || value === "true" || value === "1");
+
+export const SiteEnvSchema = z.object({
+  PORTFOLIO_NAME: z.string().trim().min(1, "PORTFOLIO_NAME cannot be empty"),
+  PORTFOLIO_HANDLE: z.string().trim().min(1, "PORTFOLIO_HANDLE cannot be empty"),
+  PORTFOLIO_DESIGNATION: z.string().trim().min(1, "PORTFOLIO_DESIGNATION cannot be empty"),
+  PORTFOLIO_HEADLINE: z.string().trim().min(1, "PORTFOLIO_HEADLINE cannot be empty"),
+  PORTFOLIO_DESCRIPTION: z.string().trim().min(1, "PORTFOLIO_DESCRIPTION cannot be empty"),
+  PORTFOLIO_EDUCATION: z.string().trim().min(1, "PORTFOLIO_EDUCATION cannot be empty"),
+  PORTFOLIO_WEBSITE: z.string().trim(),
+  PORTFOLIO_AVAILABILITY_TEXT: z.string().trim(),
+  PORTFOLIO_AVAILABILITY_SHOW: envBooleanSchema,
+
+  PORTFOLIO_LINK_GITHUB: optionalUrlSchema,
+  PORTFOLIO_LINK_LINKEDIN: optionalUrlSchema,
+  PORTFOLIO_LINK_YOUTUBE: optionalUrlSchema,
+  PORTFOLIO_LINK_INSTAGRAM: optionalUrlSchema,
+  PORTFOLIO_LINK_X: optionalUrlSchema,
+
+  PORTFOLIO_CONTACT_EMAIL: z.union([
+    z.literal(""),
+    z.string().trim().email("PORTFOLIO_CONTACT_EMAIL must be a valid email address"),
+  ]),
+  PORTFOLIO_RESUME_PATH: z.string().trim(),
+
+  PORTFOLIO_DEFAULT_THEME: z.enum(["dark", "light"]),
+  PORTFOLIO_HIDE_UNCONFIGURED: envBooleanSchema,
+
+  PORTFOLIO_SLOT_TYPE: z.enum(["none", "video", "image", "embed"]),
+  PORTFOLIO_SLOT_SRC: z.string().trim(),
+  PORTFOLIO_SLOT_TITLE: z.string().trim(),
+
+  TURNSTILE_SITE_KEY: z.string().trim(),
+});
+
+export const MailEnvSchema = z.object({
+  MAIL_PROVIDER: z.enum(["resend"]),
+  MAIL_API_KEY: z.string().trim(),
+  MAIL_FROM: z.string().trim(),
+  MAIL_TO: z.union([
+    z.literal(""),
+    z.string().trim().email("MAIL_TO must be a valid email address"),
+  ]),
+  TURNSTILE_SECRET: z.string().trim(),
+});
+
+export const ProjectSchema = z
+  .object({
+    slug: z
+      .string()
+      .regex(/^[a-z0-9-]+$/, "slug must use lowercase alphanumeric characters and hyphens only"),
+    name: z.string().trim().min(1, "Project name is required"),
+    summary: z.string().max(200, "Project summary must be 200 characters or fewer"),
+    icon: optionalAssetPathSchema.optional(),
+    thumbnail: optionalAssetPathSchema.optional(),
+    tech: z.array(z.string().trim().min(1)),
+    links: z
+      .object({
+        live: optionalUrlSchema.optional(),
+        github: optionalUrlSchema.optional(),
+        other: z
+          .array(
+            z.object({
+              label: z.string().trim().min(1),
+              url: optionalUrlSchema,
+            })
+          )
+          .optional(),
+      })
+      .optional(),
+    featured: z.boolean(),
+    order: z.number().int(),
+    status: z.enum(["live", "building", "archived"]).optional(),
+    year: z.number().int().min(2000).max(2100).optional(),
+    hidden: z.boolean().optional(),
+  })
+  .strict();
+
+export const ExperienceSchema = z
+  .object({
+    org: z.string().trim().min(1, "Organization is required"),
+    role: z.string().trim().min(1, "Role is required"),
+    project: z.string().trim().min(1).optional(),
+    start: z.string().regex(/^\d{4}-\d{2}$/, "start must be formatted as YYYY-MM"),
+    end: z.union([
+      z.literal("present"),
+      z.string().regex(/^\d{4}-\d{2}$/, "end must be YYYY-MM or 'present'"),
+    ]),
+    summary: z.string().max(400).optional(),
+    link: optionalUrlSchema.optional(),
+  })
+  .strict();
+
+export const ExperienceListSchema = z.array(ExperienceSchema);
+
+export const AchievementSchema = z
+  .object({
+    title: z.string().trim().min(1, "Achievement title is required"),
+    detail: z.string().trim().optional(),
+    year: z.number().int().min(2000).max(2100).optional(),
+    highlight: z.boolean().optional(),
+    icon: z.enum(["trophy", "medal", "award"]).optional(),
+  })
+  .strict();
+
+export const AchievementListSchema = z.array(AchievementSchema);
+
+export const StackItemSchema = z
+  .object({
+    key: z.string().trim().min(1),
+    label: z.string().trim().min(1),
+    icon: z.string().trim().min(1),
+    group: z.enum(["mobile", "web", "backend", "infra"]),
+  })
+  .strict();
+
+export const StackListSchema = z.array(StackItemSchema);
+
+export const ContactSubmissionSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name.").max(100, "Name is too long."),
+  email: z.string().trim().email("Please enter a valid email address.").max(160),
+  subject: z.string().trim().max(120).optional().default(""),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please write at least 10 characters.")
+    .max(3000, "Message must be under 3000 characters."),
+  company: z.string().optional().default(""),
+  formStartedAt: z.number().finite(),
+  turnstileToken: z.string().optional().default(""),
+});
+
+export function formatZodError(error: z.ZodError, contextLabel: string): string {
+  const details = error.issues
+    .map((issue) => {
+      const path = issue.path.length > 0 ? issue.path.join(".") : "(root)";
+      return `  - ${path}: ${issue.message}`;
+    })
+    .join("\n");
+  return `Validation failed for ${contextLabel}:\n${details}`;
+}
