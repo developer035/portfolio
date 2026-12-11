@@ -1,12 +1,68 @@
 {
   "slug": "tiny-vercel",
   "name": "Tiny Vercel",
-  "summary": "",
-  "tech": [],
+  "summary": "Self-serve deployment platform where developers connect GitHub repositories, configure monorepo and build settings via a guided wizard, and deploy web apps automatically.",
+  "thumbnail": "",
+  "tech": ["Next.js", "Node.js", "Docker", "Google Cloud Run", "Cloudflare R2", "Express"],
   "links": {
-    "live": "",
+    "live": "https://tinyvercel.rohantewari.dev",
     "github": ""
   },
   "featured": true,
-  "order": 1
+  "order": 1,
+  "status": "building",
+  "details": {
+    "tagline": "Building a Self-Serve Deployment Platform",
+    "role": "Full-Stack Developer & Platform Engineer",
+    "overview": "Tiny Vercel is a self-built, Vercel-inspired deployment platform where developers connect a GitHub repository, configure framework and root-directory settings through a guided wizard, and ship web apps without provisioning servers manually. It separates the Next.js control plane from ephemeral containerized builds and static artifact delivery.",
+    "sections": [
+      {
+        "heading": "System Architecture",
+        "bullets": [
+          "GitHub App & Guided Wizard: scoped installation permissions, branch and monorepo root-directory selection, and configurable build/output settings.",
+          "Isolated Build Workers: Google Cloud Run Jobs (2 vCPU, 4 GB RAM, asia-south1) run Dockerized builds separate from the main backend.",
+          "Build Infrastructure CI/CD: GitHub Actions builds and publishes the platform's build-server image to GHCR when infrastructure files change.",
+          "Artifact Storage & Reverse Proxy: compiled output uploads to Cloudflare R2 (S3-compatible API) and serves via a Node.js, Express, and http-proxy router.",
+          "Auth & Planned Logging: Clerk handles authentication; ClickHouse on Oracle Cloud Infrastructure (OCI) is planned for centralized build logs."
+        ]
+      },
+      {
+        "heading": "Engineering Highlights",
+        "highlights": [
+          {
+            "title": "Container OOM During npm install",
+            "detail": "Diagnosed silent build exits (npm exited with code null) inside 4 GB Cloud Run containers and introduced explicit sizing and concurrency planning."
+          },
+          {
+            "title": "Cloudflare R2 S3 Request Signing",
+            "detail": "Debugged AWS Signature, endpoint, and bucket key resolution between R2 object uploads and reverse-proxy artifact retrieval."
+          },
+          {
+            "title": "Express Reverse-Proxy Routing",
+            "detail": "Addressed path-to-regexp PathError issues so deployment routes forward nested HTML, JS, CSS, and static asset paths reliably."
+          },
+          {
+            "title": "App vs. Infrastructure Failures",
+            "detail": "Distinguished white-screen builds caused by misconfigured user apps from hosting issues by tightening build-output validation."
+          }
+        ]
+      }
+    ],
+    "fullTech": [
+      "Next.js",
+      "Tailwind CSS",
+      "Clerk",
+      "GitHub App",
+      "Google Cloud Run Jobs",
+      "Docker",
+      "GitHub Actions",
+      "GHCR",
+      "Node.js",
+      "Cloudflare R2",
+      "Express",
+      "ClickHouse",
+      "Oracle Cloud (OCI)"
+    ],
+    "statusNote": "Frontend is live at tinyvercel.rohantewari.dev. Cloud Run build execution (with sub-5s simple React deploys and ~10 concurrent builds tested in development) and R2 storage have been built and tested; GitHub webhooks, Google OAuth redirect reconciliation, end-to-end proxy routing, and ClickHouse/OCI logging remain in active development."
+  }
 }

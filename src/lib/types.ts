@@ -1,11 +1,11 @@
 export type ThemeMode = "dark" | "light";
 
-export type SocialPlatform = "github" | "linkedin" | "youtube" | "instagram" | "x";
-
 export interface SocialLink {
-  platform: SocialPlatform;
+  key: string;
   label: string;
   url: string;
+  icon: string;
+  hidden?: boolean;
 }
 
 export type SlotType = "none" | "video" | "image" | "embed";
@@ -18,6 +18,7 @@ export interface SlotConfig {
 
 export interface MediaAsset {
   src: string;
+  staticSrc?: string;
   isPlaceholder: boolean;
 }
 
@@ -73,6 +74,27 @@ export interface ProjectLinks {
 
 export type ProjectStatus = "live" | "building" | "archived";
 
+export interface ProjectHighlight {
+  title: string;
+  detail: string;
+}
+
+export interface ProjectDetailSection {
+  heading: string;
+  body?: string;
+  bullets?: string[];
+  highlights?: ProjectHighlight[];
+}
+
+export interface ProjectDetails {
+  tagline?: string;
+  role?: string;
+  overview: string;
+  sections?: ProjectDetailSection[];
+  fullTech?: string[];
+  statusNote?: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -86,6 +108,7 @@ export interface Project {
   status?: ProjectStatus;
   year?: number;
   hidden?: boolean;
+  details?: ProjectDetails;
 }
 
 export interface Experience {

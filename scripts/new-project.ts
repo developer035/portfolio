@@ -15,7 +15,7 @@ function main() {
 
   if (!slugArg || !/^[a-z0-9-]+$/.test(slugArg)) {
     console.error(
-      "Usage: pnpm new:project <slug> [--name \"Display Name\"] [--featured]\n" +
+      'Usage: pnpm new:project <slug> [--name "Display Name"] [--featured] [--details]\n' +
         "  <slug> must contain only lowercase letters, numbers, and hyphens."
     );
     process.exit(1);
@@ -23,8 +23,11 @@ function main() {
 
   const nameFlagIndex = args.indexOf("--name");
   const customName =
-    nameFlagIndex !== -1 && args[nameFlagIndex + 1] ? args[nameFlagIndex + 1] : toTitleCase(slugArg);
+    nameFlagIndex !== -1 && args[nameFlagIndex + 1]
+      ? args[nameFlagIndex + 1]
+      : toTitleCase(slugArg);
   const featured = args.includes("--featured");
+  const includeDetails = args.includes("--details");
 
   const rootDir = process.cwd();
   const projectsDir = path.join(rootDir, "content", "projects");
@@ -37,9 +40,7 @@ function main() {
 
   fs.mkdirSync(projectsDir, { recursive: true });
 
-  const existingFiles = fs
-    .readdirSync(projectsDir)
-    .filter((file) => file.endsWith(".json"));
+  const existingFiles = fs.readdirSync(projectsDir).filter((file) => file.endsWith(".json"));
   let maxOrder = 0;
   for (const file of existingFiles) {
     try {
@@ -54,10 +55,11 @@ function main() {
     }
   }
 
-  const template = {
+  const template: Record<string, unknown> = {
     slug: slugArg,
     name: customName,
     summary: "",
+    thumbnail: "",
     tech: [],
     links: {
       live: "",
@@ -66,6 +68,23 @@ function main() {
     featured,
     order: maxOrder + 1,
     status: "building",
+    ...(includeDetails
+      ? {
+          details: {
+            tagline: "Short one-line subtitle",
+            role: "Full-Stack Developer",
+            overview: "Describe the project architecture, scope, and purpose here.",
+            sections: [
+              {
+                heading: "Key Highlights",
+                bullets: ["Add architecture or feature bullet points here."],
+              },
+            ],
+            fullTech: ["TypeScript"],
+            statusNote: "Describe current progress or deployment state here.",
+          },
+        }
+      : {}),
   };
 
   fs.writeFileSync(targetFile, `${JSON.stringify(template, null, 2)}\n`, "utf8");
@@ -77,7 +96,9 @@ function main() {
   console.log(`✓ Created public/projects/${slugArg}/`);
   console.log("");
   console.log("Next steps:");
-  console.log(`  1. Edit content/projects/${slugArg}.json (summary <= 200 chars, tech, links)`);
+  console.log(
+    `  1. Edit content/projects/${slugArg}.json (summary <= 750 chars, tech, links, optional details popup)`
+  );
   console.log(`  2. Drop optional icon/thumbnail into public/projects/${slugArg}/`);
   console.log("  3. Run `pnpm validate` to verify schema & refresh TODO_REPORT.md");
 }

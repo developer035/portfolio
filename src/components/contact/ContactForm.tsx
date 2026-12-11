@@ -29,11 +29,7 @@ interface ContactFormProps {
   onClose: () => void;
 }
 
-export function ContactForm({
-  initialSubject,
-  turnstileSiteKey,
-  onClose,
-}: ContactFormProps) {
+export function ContactForm({ initialSubject, turnstileSiteKey, onClose }: ContactFormProps) {
   const idPrefix = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

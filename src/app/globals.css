@@ -35,6 +35,12 @@
 }
 
 /* Font preset mapping driven by ACTIVE_PRESET in src/config/fonts.ts */
+html[data-font-preset="libre-franklin"] {
+  --active-font-heading: var(--font-libre-franklin), ui-sans-serif, system-ui, sans-serif;
+  --active-font-body: var(--font-libre-franklin), ui-sans-serif, system-ui, sans-serif;
+  --active-font-chip: var(--font-libre-franklin), ui-sans-serif, system-ui, sans-serif;
+}
+
 html[data-font-preset="spec"] {
   --active-font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --active-font-body: var(--font-roboto-serif), Georgia, serif;
@@ -117,6 +123,15 @@ html[data-font-preset="mono-accent"] {
 .pixelated {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 dialog::backdrop {

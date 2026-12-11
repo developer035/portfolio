@@ -1,0 +1,72 @@
+{
+  "slug": "tiny-wispr",
+  "name": "Tiny Wispr",
+  "summary": "Local-first AI desktop dictation app that captures speech via Faster-Whisper and transforms transcripts into clean, context-ready text using a local language model.",
+  "thumbnail": "",
+  "tech": ["Electron", "Python", "FastAPI", "Faster-Whisper", "Gemma 2 2B", "PyTorch"],
+  "links": {
+    "live": "",
+    "github": ""
+  },
+  "featured": true,
+  "order": 2,
+  "status": "building",
+  "details": {
+    "tagline": "Local-First AI Voice Dictation Desktop App",
+    "role": "Desktop & Applied AI Systems Engineer",
+    "overview": "Tiny Wispr is a local-first AI desktop dictation tool designed to make voice a practical alternative to typing across apps like VS Code, Gmail, WhatsApp, and LinkedIn. Instead of returning raw speech transcripts full of fillers and false starts, it separates acoustic transcription from language-model cleanup inside a modular desktop-and-backend pipeline.",
+    "sections": [
+      {
+        "heading": "System Architecture",
+        "bullets": [
+          "Desktop Layer (Electron.js): planned global shortcut activation, recording state UI, WebSocket progress feedback, and active-app text insertion.",
+          "Backend Orchestration (Python + FastAPI): coordinates audio capture endpoints, transcription requests, model downloads, and HTTP/WebSocket IPC.",
+          "Speech Recognition (Faster-Whisper): local CTranslate2-based ASR (small.en and turbo tested) removing reliance on external transcription APIs.",
+          "Text Correction Layer (Gemma 2 2B Instruct): Transformers + PyTorch pipeline with 4-bit BitsAndBytes quantization for grammar cleanup, filler removal, and restructuring."
+        ]
+      },
+      {
+        "heading": "Engineering Highlights",
+        "highlights": [
+          {
+            "title": "Two-Stage ASR & LLM Separation",
+            "detail": "Decoupled Faster-Whisper transcription from Gemma 2 2B correction so speech accuracy and writing quality can be debugged and tuned independently."
+          },
+          {
+            "title": "4 GB VRAM Hardware Constraints",
+            "detail": "Investigated 4-bit BitsAndBytes quantization on an RTX 3050 Laptop GPU (4 GB VRAM) where Gemma loaded cleanly but reliable local inference remained constrained, prompting Google Colab T4 experiments."
+          },
+          {
+            "title": "Local CPU Transcription Performance",
+            "detail": "Recorded ~7.34 seconds for ~2.5 minutes (150s) of audio using Faster-Whisper small.en on CPU (~0.049 real-time factor) in an early development test."
+          },
+          {
+            "title": "Controlled Model Lifecycle",
+            "detail": "Designed a curated model catalogue and WebSocket progress-reporting flow so multi-gigabyte model downloads stay predictable inside the desktop app."
+          }
+        ]
+      },
+      {
+        "heading": "Planned Direction",
+        "bullets": [
+          "Context-aware prompting using the active application, file type, programming language, and custom technical vocabulary.",
+          "VAD audio chunking, smaller local LLM evaluation, and repeatable end-to-end RAM/VRAM/latency benchmarks."
+        ]
+      }
+    ],
+    "fullTech": [
+      "Electron.js",
+      "Python",
+      "FastAPI",
+      "Faster-Whisper",
+      "CTranslate2",
+      "Gemma 2 2B Instruct",
+      "PyTorch",
+      "Transformers",
+      "BitsAndBytes (4-bit)",
+      "CUDA",
+      "WebSockets"
+    ],
+    "statusNote": "Active prototype: Faster-Whisper local transcription and early CPU benchmarks are tested, while Gemma 2 2B quantization/inference and Electron-FastAPI WebSocket integration remain under active development. End-to-end active-window insertion and context-aware prompting are planned next."
+  }
+}

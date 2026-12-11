@@ -29,7 +29,7 @@ export function RightColumn({
   return (
     <aside
       aria-label="Experience, stack, achievements, and contact"
-      className="flex flex-col px-4 py-6 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:px-5 lg:pt-12 lg:pb-5"
+      className="no-scrollbar flex flex-col px-4 py-6 lg:sticky lg:top-0 lg:max-h-dvh lg:overflow-y-auto lg:pl-6 lg:pr-4 lg:py-6"
     >
       {/* Experience (compact) */}
       <section aria-labelledby="right-experience-heading">
@@ -55,7 +55,7 @@ export function RightColumn({
         </div>
       </section>
 
-      <Divider className="my-4" />
+      <Divider className="my-3.5" />
 
       {/* Tech Stack — appears ONLY here */}
       <section aria-labelledby="right-stack-heading">
@@ -87,7 +87,7 @@ export function RightColumn({
         </div>
       </section>
 
-      <Divider className="my-4" />
+      <Divider className="my-3.5" />
 
       {/* Achievements (compact) */}
       <section aria-labelledby="right-achievements-heading">
@@ -108,7 +108,7 @@ export function RightColumn({
         </div>
       </section>
 
-      <Divider className="my-4" />
+      <Divider className="my-3.5" />
 
       {/* Contact call-to-action */}
       <section aria-labelledby="right-contact-heading" className="pb-2">

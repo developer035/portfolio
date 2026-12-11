@@ -96,6 +96,7 @@ export function Tabs({
               aria-labelledby={`tab-${tab.id}`}
               hidden={!isActive}
             >
+              <h2 className="sr-only">{tab.label}</h2>
               <m.div
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0 }}

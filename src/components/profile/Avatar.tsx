@@ -17,8 +17,8 @@ export function Avatar({ asset, ownerName }: AvatarProps) {
               ? `${ownerName} pixel-art placeholder avatar`
               : `${ownerName} avatar`
           }
-          width={128}
-          height={128}
+          width={192}
+          height={192}
           unoptimized
           loading="eager"
           className="pixelated h-full w-full rounded-full object-cover"

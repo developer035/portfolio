@@ -2,6 +2,7 @@
 .gitignore
 .next
 node_modules
+assets-raw
 .env
 .env.local
 .env.*.local

@@ -5,10 +5,18 @@ import {
   AchievementListSchema,
   ExperienceListSchema,
   ProjectSchema,
+  SocialListSchema,
   StackListSchema,
   formatZodError,
 } from "@/lib/schema";
-import type { Achievement, Experience, PortfolioContent, Project, StackItem } from "@/lib/types";
+import type {
+  Achievement,
+  Experience,
+  PortfolioContent,
+  Project,
+  SocialLink,
+  StackItem,
+} from "@/lib/types";
 
 function readAndValidateJson<T>(filePath: string, label: string, schema: z.ZodType<T>): T {
   let rawText: string;
@@ -32,6 +40,26 @@ function readAndValidateJson<T>(filePath: string, label: string, schema: z.ZodTy
     throw new Error(formatZodError(result.error, label));
   }
   return result.data;
+}
+
+const THUMBNAIL_EXTENSIONS = ["webp", "png", "jpg", "jpeg", "avif", "gif"];
+
+function resolveProjectThumbnail(
+  rootDir: string,
+  slug: string,
+  configuredThumbnail?: string
+): string | undefined {
+  const clean = configuredThumbnail?.trim();
+  if (clean) return clean;
+
+  const projectAssetsDir = path.join(rootDir, "public", "projects", slug);
+  for (const ext of THUMBNAIL_EXTENSIONS) {
+    const candidate = `thumbnail.${ext}`;
+    if (fs.existsSync(path.join(projectAssetsDir, candidate))) {
+      return `/projects/${slug}/${candidate}`;
+    }
+  }
+  return undefined;
 }
 
 export function loadProjects(rootDir: string = process.cwd()): Project[] {
@@ -68,7 +96,10 @@ export function loadProjects(rootDir: string = process.cwd()): Project[] {
     seenSlugs.add(project.slug);
 
     if (!project.hidden) {
-      projects.push(project);
+      projects.push({
+        ...project,
+        thumbnail: resolveProjectThumbnail(rootDir, project.slug, project.thumbnail),
+      });
     }
   }
 
@@ -97,6 +128,37 @@ export function loadStack(rootDir: string = process.cwd()): StackItem[] {
     "content/stack.json",
     StackListSchema
   );
+}
+
+export function loadSocials(rootDir: string = process.cwd()): SocialLink[] {
+  const raw = readAndValidateJson(
+    path.join(rootDir, "content", "socials.json"),
+    "content/socials.json",
+    SocialListSchema
+  );
+
+  const seenKeys = new Set<string>();
+  const socials: SocialLink[] = [];
+
+  for (const item of raw) {
+    if (seenKeys.has(item.key)) {
+      throw new Error(
+        `Validation failed for content/socials.json:\n  - key: Duplicate key "${item.key}"`
+      );
+    }
+    seenKeys.add(item.key);
+
+    if (!item.hidden) {
+      socials.push({
+        key: item.key,
+        label: item.label,
+        url: item.url,
+        icon: item.icon ?? item.key,
+      });
+    }
+  }
+
+  return socials;
 }
 
 export function loadPortfolioContent(rootDir: string = process.cwd()): PortfolioContent {

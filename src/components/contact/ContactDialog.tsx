@@ -61,7 +61,10 @@ export function ContactDialog({
           className="p-6"
         >
           <div className="flex items-center justify-between gap-4 pb-4">
-            <h2 id="contact-dialog-title" className="font-heading text-base font-bold tracking-tight">
+            <h2
+              id="contact-dialog-title"
+              className="font-heading text-base font-bold tracking-tight"
+            >
               {initialSubject ? `Contact — ${initialSubject}` : "Get in Touch"}
             </h2>
             <button

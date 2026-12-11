@@ -2,36 +2,46 @@ import {
   Geist,
   Geist_Mono,
   Inter,
+  Libre_Franklin,
   Montserrat,
   Newsreader,
   Roboto_Serif,
   Source_Serif_4,
 } from "next/font/google";
 
-export type FontPreset = "spec" | "quiet" | "editorial" | "all-sans" | "mono-accent";
+export type FontPreset =
+  "libre-franklin" | "spec" | "quiet" | "editorial" | "all-sans" | "mono-accent";
 
 /**
  * Change this single value to swap the typography across the entire portfolio:
- * - "spec"        : Montserrat (headings/UI) + Roboto Serif (body) [DEFAULT]
- * - "quiet"       : Geist Sans (headings/UI) + Source Serif 4 (body)
- * - "editorial"   : Inter (headings/UI) + Newsreader (body)
- * - "all-sans"    : Geist Sans (headings/UI & body)
- * - "mono-accent" : Geist Sans (headings/UI & body) + Geist Mono (chips)
+ * - "libre-franklin" : Libre Franklin everywhere [DEFAULT]
+ * - "spec"           : Montserrat (headings/UI) + Roboto Serif (body)
+ * - "quiet"          : Geist Sans (headings/UI) + Source Serif 4 (body)
+ * - "editorial"      : Inter (headings/UI) + Newsreader (body)
+ * - "all-sans"       : Geist Sans (headings/UI & body)
+ * - "mono-accent"    : Geist Sans (headings/UI & body) + Geist Mono (chips)
  */
-export const ACTIVE_PRESET: FontPreset = "spec";
+export const ACTIVE_PRESET: FontPreset = "libre-franklin";
+
+const libreFranklin = Libre_Franklin({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-libre-franklin",
+  preload: true,
+});
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-montserrat",
-  preload: true,
+  preload: false,
 });
 
 const robotoSerif = Roboto_Serif({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-roboto-serif",
-  preload: true,
+  preload: false,
 });
 
 const geistSans = Geist({
@@ -70,6 +80,7 @@ const newsreader = Newsreader({
 });
 
 const PRESET_CLASS_MAP: Record<FontPreset, string> = {
+  "libre-franklin": `${libreFranklin.variable}`,
   spec: `${montserrat.variable} ${robotoSerif.variable}`,
   quiet: `${geistSans.variable} ${sourceSerif.variable}`,
   editorial: `${inter.variable} ${newsreader.variable}`,

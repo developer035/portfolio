@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { loadSocials } from "@/lib/content";
 import { MailEnvSchema, SiteEnvSchema, formatZodError } from "@/lib/schema";
 import type { MailConfig, MediaAsset, SiteConfig, SocialLink } from "@/lib/types";
 
@@ -13,16 +14,10 @@ const DEFAULT_PUBLIC_ENV: Record<string, string> = {
   PORTFOLIO_EDUCATION: "IIIT Sonepat · B.Tech IT (2024–2028)",
   PORTFOLIO_WEBSITE: "rohantewari.dev",
   PORTFOLIO_AVAILABILITY_TEXT: "Open to Internships & Full-time Roles",
-  PORTFOLIO_AVAILABILITY_SHOW: "true",
-
-  PORTFOLIO_LINK_GITHUB: "",
-  PORTFOLIO_LINK_LINKEDIN: "",
-  PORTFOLIO_LINK_YOUTUBE: "",
-  PORTFOLIO_LINK_INSTAGRAM: "",
-  PORTFOLIO_LINK_X: "",
+  PORTFOLIO_AVAILABILITY_SHOW: "false",
 
   PORTFOLIO_CONTACT_EMAIL: "contact@rohantewari.dev",
-  PORTFOLIO_RESUME_PATH: "/resume.pdf",
+  PORTFOLIO_RESUME_PATH: "/Rohan_Tewari Resume.pdf",
 
   PORTFOLIO_DEFAULT_THEME: "dark",
   PORTFOLIO_HIDE_UNCONFIGURED: "false",
@@ -94,13 +89,25 @@ function resolveEnvMap(
   return merged;
 }
 
-const IMAGE_EXTENSIONS = ["png", "webp", "jpg", "jpeg", "avif", "gif", "svg"];
+const IMAGE_EXTENSIONS = ["webp", "png", "gif", "jpg", "jpeg", "avif", "svg"];
+
+function findStaticFallback(publicDir: string, baseName: "avatar" | "banner"): string | undefined {
+  for (const ext of ["webp", "png", "jpg", "jpeg"]) {
+    const candidate = `${baseName}-static.${ext}`;
+    if (fs.existsSync(path.join(publicDir, "images", candidate))) {
+      return `/images/${candidate}`;
+    }
+  }
+  return undefined;
+}
 
 function findImageAsset(publicDir: string, baseName: "avatar" | "banner"): MediaAsset {
+  const staticSrc = baseName === "banner" ? findStaticFallback(publicDir, baseName) : undefined;
+
   for (const ext of IMAGE_EXTENSIONS) {
     const candidate = `${baseName}.${ext}`;
     if (fs.existsSync(path.join(publicDir, "images", candidate))) {
-      return { src: `/images/${candidate}`, isPlaceholder: false };
+      return { src: `/images/${candidate}`, staticSrc, isPlaceholder: false };
     }
   }
 
@@ -123,6 +130,38 @@ function normalizeWebsiteUrl(website: string): string {
   return `https://${trimmed}`;
 }
 
+function resolveResumeAsset(
+  publicDir: string,
+  configuredPath: string
+): { resumePath: string; resumeExists: boolean } {
+  const cleanResumePath = configuredPath.startsWith("/")
+    ? configuredPath
+    : configuredPath
+      ? `/${configuredPath}`
+      : "";
+
+  if (
+    cleanResumePath.length > 0 &&
+    fs.existsSync(path.join(publicDir, cleanResumePath.replace(/^\/+/, "")))
+  ) {
+    return { resumePath: cleanResumePath, resumeExists: true };
+  }
+
+  if (fs.existsSync(publicDir)) {
+    const pdfs = fs
+      .readdirSync(publicDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".pdf"))
+      .map((entry) => entry.name)
+      .sort((a, b) => a.localeCompare(b));
+
+    if (pdfs.length > 0) {
+      return { resumePath: `/${pdfs[0]}`, resumeExists: true };
+    }
+  }
+
+  return { resumePath: cleanResumePath, resumeExists: false };
+}
+
 export function getSiteConfig(rootDir: string = process.cwd()): SiteConfig {
   const portfolioFileEnv = readPortfolioEnvFallback(rootDir);
   const raw = resolveEnvMap(DEFAULT_PUBLIC_ENV, portfolioFileEnv);
@@ -134,22 +173,12 @@ export function getSiteConfig(rootDir: string = process.cwd()): SiteConfig {
 
   const data = parsed.data;
   const publicDir = path.join(rootDir, "public");
-  const cleanResumePath = data.PORTFOLIO_RESUME_PATH.startsWith("/")
-    ? data.PORTFOLIO_RESUME_PATH
-    : data.PORTFOLIO_RESUME_PATH
-      ? `/${data.PORTFOLIO_RESUME_PATH}`
-      : "";
-  const resumeExists =
-    cleanResumePath.length > 0 &&
-    fs.existsSync(path.join(publicDir, cleanResumePath.replace(/^\/+/, "")));
+  const { resumePath: cleanResumePath, resumeExists } = resolveResumeAsset(
+    publicDir,
+    data.PORTFOLIO_RESUME_PATH
+  );
 
-  const socialLinks: SocialLink[] = [
-    { platform: "github", label: "GitHub", url: data.PORTFOLIO_LINK_GITHUB },
-    { platform: "linkedin", label: "LinkedIn", url: data.PORTFOLIO_LINK_LINKEDIN },
-    { platform: "youtube", label: "YouTube", url: data.PORTFOLIO_LINK_YOUTUBE },
-    { platform: "instagram", label: "Instagram", url: data.PORTFOLIO_LINK_INSTAGRAM },
-    { platform: "x", label: "X", url: data.PORTFOLIO_LINK_X },
-  ];
+  const socialLinks: SocialLink[] = loadSocials(rootDir);
 
   return {
     identity: {

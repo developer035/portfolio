@@ -2,20 +2,21 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-const IMAGE_EXTENSIONS = ["png", "webp", "jpg", "jpeg"];
+const AVATAR_EXTENSIONS = ["png", "webp", "jpg", "jpeg"];
+const BANNER_EXTENSIONS = ["webp", "gif", "png", "jpg", "jpeg"];
 
-function findOriginal(dir: string, base: string): string | null {
-  for (const ext of IMAGE_EXTENSIONS) {
-    const candidate = path.join(dir, `${base}.${ext}`);
-    if (fs.existsSync(candidate)) {
-      return candidate;
-    }
+function findFirstExisting(candidates: string[]): string | null {
+  for (const file of candidates) {
+    if (fs.existsSync(file)) return file;
   }
   return null;
 }
 
+function findOriginal(dir: string, base: string, exts: string[]): string | null {
+  return findFirstExisting(exts.map((ext) => path.join(dir, `${base}.${ext}`)));
+}
+
 async function generatePlaceholderAvatar(outputPath: string): Promise<void> {
-  // 16x16 pixel-art geometric emblem upscaled to 128x128 with nearest-neighbor
   const gridSize = 16;
   const raw = Buffer.alloc(gridSize * gridSize * 3);
 
@@ -29,22 +30,18 @@ async function generatePlaceholderAvatar(outputPath: string): Promise<void> {
         (y >= 8 && y <= 11 && mx >= 3 && mx <= 6 && !(y === 11 && mx === 6));
 
       if (isBorder) {
-        // Subtle dark border pixel
         raw[idx] = 28;
         raw[idx + 1] = 28;
         raw[idx + 2] = 31;
       } else if (isCore) {
-        // Accent pixel #8192ff
         raw[idx] = 129;
         raw[idx + 1] = 146;
         raw[idx + 2] = 255;
       } else if ((x + y) % 4 === 0) {
-        // Subtle pixel matrix dot #111114
         raw[idx] = 17;
         raw[idx + 1] = 17;
         raw[idx + 2] = 20;
       } else {
-        // True black #000000
         raw[idx] = 0;
         raw[idx + 1] = 0;
         raw[idx + 2] = 0;
@@ -59,7 +56,6 @@ async function generatePlaceholderAvatar(outputPath: string): Promise<void> {
 }
 
 async function generatePlaceholderBanner(outputPath: string): Promise<void> {
-  // 96x32 pixel-art landscape grid upscaled to 1152x384 with nearest-neighbor
   const width = 96;
   const height = 32;
   const raw = Buffer.alloc(width * height * 3);
@@ -108,14 +104,23 @@ async function generatePlaceholderBanner(outputPath: string): Promise<void> {
     .toFile(outputPath);
 }
 
-async function optimizePixelArt(inputPath: string, maxWidth: number, maxHeight: number): Promise<void> {
-  const tempPath = `${inputPath}.tmp`;
+async function optimizePixelArt(
+  inputPath: string,
+  outputPath: string,
+  maxWidth: number,
+  maxHeight: number,
+  cropRegion?: { left: number; top: number; width: number; height: number }
+): Promise<void> {
+  const tempPath = `${outputPath}.tmp`;
   const meta = await sharp(inputPath).metadata();
-  const width = meta.width ?? maxWidth;
-  const height = meta.height ?? maxHeight;
+  const baseWidth = cropRegion?.width ?? meta.width ?? maxWidth;
+  const baseHeight = cropRegion?.height ?? meta.height ?? maxHeight;
 
   let pipeline = sharp(inputPath);
-  if (width > maxWidth || height > maxHeight) {
+  if (cropRegion) {
+    pipeline = pipeline.extract(cropRegion);
+  }
+  if (baseWidth > maxWidth || baseHeight > maxHeight) {
     pipeline = pipeline.resize(maxWidth, maxHeight, {
       fit: "inside",
       kernel: sharp.kernel.nearest,
@@ -123,7 +128,7 @@ async function optimizePixelArt(inputPath: string, maxWidth: number, maxHeight: 
     });
   }
 
-  const ext = path.extname(inputPath).toLowerCase();
+  const ext = path.extname(outputPath).toLowerCase();
   if (ext === ".webp") {
     await pipeline.webp({ lossless: true, effort: 6 }).toFile(tempPath);
   } else if (ext === ".jpg" || ext === ".jpeg") {
@@ -132,12 +137,55 @@ async function optimizePixelArt(inputPath: string, maxWidth: number, maxHeight: 
     await pipeline.png({ palette: true, compressionLevel: 9 }).toFile(tempPath);
   }
 
-  fs.renameSync(tempPath, inputPath);
+  fs.renameSync(tempPath, outputPath);
+}
+
+async function optimizeBannerAsset(inputPath: string, imagesDir: string): Promise<void> {
+  const meta = await sharp(inputPath, { animated: true }).metadata();
+  const isAnimated = (meta.pages ?? 1) > 1 || path.extname(inputPath).toLowerCase() === ".gif";
+
+  if (isAnimated) {
+    const outWebp = path.join(imagesDir, "banner.webp");
+    const outStatic = path.join(imagesDir, "banner-static.webp");
+    const tempWebp = `${outWebp}.tmp`;
+    const tempStatic = `${outStatic}.tmp`;
+
+    const isSunsetBanner =
+      (meta.width ?? 0) === 551 && (meta.pageHeight ?? meta.height ?? 0) === 309;
+    let animatedPipeline = sharp(inputPath, { animated: true });
+    let staticPipeline = sharp(inputPath);
+
+    if (isSunsetBanner) {
+      const crop = { left: 0, top: 58, width: 551, height: 132 };
+      animatedPipeline = animatedPipeline.extract(crop);
+      staticPipeline = staticPipeline.extract(crop);
+    }
+
+    await animatedPipeline.webp({ quality: 80, effort: 6 }).toFile(tempWebp);
+    fs.renameSync(tempWebp, outWebp);
+
+    await staticPipeline.webp({ lossless: true, effort: 6 }).toFile(tempStatic);
+    fs.renameSync(tempStatic, outStatic);
+
+    const webpKb = (fs.statSync(outWebp).size / 1024).toFixed(1);
+    const staticKb = (fs.statSync(outStatic).size / 1024).toFixed(1);
+    console.log(
+      `✓ Optimized animated banner -> banner.webp (${webpKb} KB) + reduced-motion fallback banner-static.webp (${staticKb} KB)`
+    );
+    return;
+  }
+
+  const targetPath = path.join(imagesDir, `banner${path.extname(inputPath).toLowerCase()}`);
+  await optimizePixelArt(inputPath, targetPath, 1500, 500);
+  const kb = (fs.statSync(targetPath).size / 1024).toFixed(1);
+  console.log(`✓ Optimized banner: ${path.basename(targetPath)} (${kb} KB)`);
 }
 
 async function optimizeProjectThumbnails(projectsPublicDir: string): Promise<void> {
   if (!fs.existsSync(projectsPublicDir)) return;
-  const dirs = fs.readdirSync(projectsPublicDir, { withFileTypes: true }).filter((d) => d.isDirectory());
+  const dirs = fs
+    .readdirSync(projectsPublicDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory());
 
   for (const dir of dirs) {
     const folder = path.join(projectsPublicDir, dir.name);
@@ -147,7 +195,7 @@ async function optimizeProjectThumbnails(projectsPublicDir: string): Promise<voi
       if (![".png", ".webp", ".jpg", ".jpeg"].includes(ext)) continue;
       const fullPath = path.join(folder, file);
       const maxDim = file.startsWith("icon") ? 128 : 960;
-      await optimizePixelArt(fullPath, maxDim, maxDim);
+      await optimizePixelArt(fullPath, fullPath, maxDim, maxDim);
       const sizeKb = (fs.statSync(fullPath).size / 1024).toFixed(1);
       console.log(`✓ Optimized public/projects/${dir.name}/${file} (${sizeKb} KB)`);
     }
@@ -157,13 +205,30 @@ async function optimizeProjectThumbnails(projectsPublicDir: string): Promise<voi
 async function main() {
   const rootDir = process.cwd();
   const imagesDir = path.join(rootDir, "public", "images");
+  const rawDir = path.join(rootDir, "assets-raw");
   fs.mkdirSync(imagesDir, { recursive: true });
 
-  const realAvatar = findOriginal(imagesDir, "avatar");
-  if (realAvatar) {
-    await optimizePixelArt(realAvatar, 256, 256);
-    const kb = (fs.statSync(realAvatar).size / 1024).toFixed(1);
-    console.log(`✓ Optimized original avatar: ${path.basename(realAvatar)} (${kb} KB)`);
+  const avatarSource =
+    findFirstExisting([
+      path.join(rawDir, "Pixel Art Headphones at Sunset.png"),
+      path.join(imagesDir, "Pixel Art Headphones at Sunset.png"),
+    ]) ?? findOriginal(imagesDir, "avatar", AVATAR_EXTENSIONS);
+
+  if (avatarSource) {
+    const meta = await sharp(avatarSource).metadata();
+    const isSunsetAvatar = (meta.width ?? 0) === 1254 && (meta.height ?? 0) === 1254;
+    const targetAvatar = path.join(imagesDir, "avatar.png");
+    await optimizePixelArt(
+      avatarSource,
+      targetAvatar,
+      192,
+      192,
+      isSunsetAvatar ? { left: 72, top: 68, width: 1100, height: 1100 } : undefined
+    );
+    const placeholderAvatar = path.join(imagesDir, "avatar.placeholder.png");
+    if (fs.existsSync(placeholderAvatar)) fs.unlinkSync(placeholderAvatar);
+    const kb = (fs.statSync(targetAvatar).size / 1024).toFixed(1);
+    console.log(`✓ Optimized avatar -> avatar.png (${kb} KB)`);
   } else {
     const placeholderAvatar = path.join(imagesDir, "avatar.placeholder.png");
     await generatePlaceholderAvatar(placeholderAvatar);
@@ -171,11 +236,16 @@ async function main() {
     console.log(`✓ Generated pixel-art placeholder avatar: avatar.placeholder.png (${kb} KB)`);
   }
 
-  const realBanner = findOriginal(imagesDir, "banner");
-  if (realBanner) {
-    await optimizePixelArt(realBanner, 1500, 500);
-    const kb = (fs.statSync(realBanner).size / 1024).toFixed(1);
-    console.log(`✓ Optimized original banner: ${path.basename(realBanner)} (${kb} KB)`);
+  const bannerSource =
+    findFirstExisting([
+      path.join(rawDir, "Animated Sunset Meadow Writing Scene.gif"),
+      path.join(imagesDir, "Animated Sunset Meadow Writing Scene.gif"),
+    ]) ?? findOriginal(imagesDir, "banner", BANNER_EXTENSIONS);
+
+  if (bannerSource) {
+    await optimizeBannerAsset(bannerSource, imagesDir);
+    const placeholderBanner = path.join(imagesDir, "banner.placeholder.png");
+    if (fs.existsSync(placeholderBanner)) fs.unlinkSync(placeholderBanner);
   } else {
     const placeholderBanner = path.join(imagesDir, "banner.placeholder.png");
     await generatePlaceholderBanner(placeholderBanner);

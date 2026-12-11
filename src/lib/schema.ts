@@ -11,10 +11,7 @@ const optionalUrlSchema = z.union([
     }),
 ]);
 
-const optionalAssetPathSchema = z.union([
-  z.literal(""),
-  z.string().trim().min(1),
-]);
+const optionalAssetPathSchema = z.union([z.literal(""), z.string().trim().min(1)]);
 
 const envBooleanSchema = z
   .union([z.boolean(), z.enum(["true", "false", "1", "0", ""])])
@@ -30,12 +27,6 @@ export const SiteEnvSchema = z.object({
   PORTFOLIO_WEBSITE: z.string().trim(),
   PORTFOLIO_AVAILABILITY_TEXT: z.string().trim(),
   PORTFOLIO_AVAILABILITY_SHOW: envBooleanSchema,
-
-  PORTFOLIO_LINK_GITHUB: optionalUrlSchema,
-  PORTFOLIO_LINK_LINKEDIN: optionalUrlSchema,
-  PORTFOLIO_LINK_YOUTUBE: optionalUrlSchema,
-  PORTFOLIO_LINK_INSTAGRAM: optionalUrlSchema,
-  PORTFOLIO_LINK_X: optionalUrlSchema,
 
   PORTFOLIO_CONTACT_EMAIL: z.union([
     z.literal(""),
@@ -64,13 +55,40 @@ export const MailEnvSchema = z.object({
   TURNSTILE_SECRET: z.string().trim(),
 });
 
+export const ProjectHighlightSchema = z
+  .object({
+    title: z.string().trim().min(1),
+    detail: z.string().trim().min(1),
+  })
+  .strict();
+
+export const ProjectDetailSectionSchema = z
+  .object({
+    heading: z.string().trim().min(1),
+    body: z.string().trim().min(1).max(1200).optional(),
+    bullets: z.array(z.string().trim().min(1)).min(1).optional(),
+    highlights: z.array(ProjectHighlightSchema).min(1).optional(),
+  })
+  .strict();
+
+export const ProjectDetailsSchema = z
+  .object({
+    tagline: z.string().trim().min(1).max(140).optional(),
+    role: z.string().trim().min(1).max(100).optional(),
+    overview: z.string().trim().min(1).max(1200),
+    sections: z.array(ProjectDetailSectionSchema).min(1).optional(),
+    fullTech: z.array(z.string().trim().min(1)).min(1).optional(),
+    statusNote: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict();
+
 export const ProjectSchema = z
   .object({
     slug: z
       .string()
       .regex(/^[a-z0-9-]+$/, "slug must use lowercase alphanumeric characters and hyphens only"),
     name: z.string().trim().min(1, "Project name is required"),
-    summary: z.string().max(200, "Project summary must be 200 characters or fewer"),
+    summary: z.string().max(750, "Project summary must be 750 characters or fewer"),
     icon: optionalAssetPathSchema.optional(),
     thumbnail: optionalAssetPathSchema.optional(),
     tech: z.array(z.string().trim().min(1)),
@@ -93,6 +111,7 @@ export const ProjectSchema = z
     status: z.enum(["live", "building", "archived"]).optional(),
     year: z.number().int().min(2000).max(2100).optional(),
     hidden: z.boolean().optional(),
+    details: ProjectDetailsSchema.optional(),
   })
   .strict();
 
@@ -135,6 +154,21 @@ export const StackItemSchema = z
   .strict();
 
 export const StackListSchema = z.array(StackItemSchema);
+
+export const SocialItemSchema = z
+  .object({
+    key: z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9-]+$/, "key must use lowercase alphanumeric characters and hyphens only"),
+    label: z.string().trim().min(1, "Social label is required"),
+    url: optionalUrlSchema,
+    icon: z.string().trim().min(1).optional(),
+    hidden: z.boolean().optional(),
+  })
+  .strict();
+
+export const SocialListSchema = z.array(SocialItemSchema);
 
 export const ContactSubmissionSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100, "Name is too long."),

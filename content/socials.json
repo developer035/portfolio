@@ -1,0 +1,32 @@
+[
+  {
+    "key": "github",
+    "label": "GitHub",
+    "url": "https://github.com/developer035/",
+    "icon": "github"
+  },
+  {
+    "key": "linkedin",
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/rohantewari/",
+    "icon": "linkedin"
+  },
+  {
+    "key": "youtube",
+    "label": "YouTube",
+    "url": "https://www.youtube.com/@rohansnerdsalad",
+    "icon": "youtube"
+  },
+  {
+    "key": "x",
+    "label": "X",
+    "url": "https://x.com/rohantewari_dev",
+    "icon": "x"
+  },
+  {
+    "key": "instagram",
+    "label": "Instagram",
+    "url": "https://www.instagram.com/rohantewari.dev/",
+    "icon": "instagram"
+  }
+]

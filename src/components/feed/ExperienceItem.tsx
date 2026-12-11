@@ -21,7 +21,7 @@ export function ExperienceItem({
       <div className="py-2.5 first:pt-0 last:pb-0">
         <div className="flex items-baseline justify-between gap-2">
           <p className="font-heading text-xs font-semibold text-[var(--text)]">{item.org}</p>
-          <span className="shrink-0 font-heading text-[11px] text-[var(--text-muted)]">
+          <span className="shrink-0 text-right font-heading text-[11px] text-[var(--text-muted)]">
             {dateLabel}
           </span>
         </div>

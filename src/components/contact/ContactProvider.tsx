@@ -40,8 +40,7 @@ export function ContactProvider({
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const openContact = useCallback((options?: OpenContactOptions) => {
-    lastTriggerRef.current =
-      options?.trigger ?? (document.activeElement as HTMLElement | null);
+    lastTriggerRef.current = options?.trigger ?? (document.activeElement as HTMLElement | null);
     setInitialSubject(options?.subject ?? "");
     setSessionId((prev) => prev + 1);
     setHasLoadedDialog(true);

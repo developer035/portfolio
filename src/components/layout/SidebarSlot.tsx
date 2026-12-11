@@ -16,7 +16,7 @@ export function SidebarSlot({ slot }: SidebarSlotProps) {
         aria-hidden="true"
         data-testid="sidebar-slot"
         data-slot-type="none"
-        className="mt-auto min-h-[200px] w-full shrink-0"
+        className="mt-auto min-h-[160px] w-full shrink-0 lg:min-h-[200px]"
       />
     );
   }
