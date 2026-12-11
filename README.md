@@ -147,3 +147,4 @@ Note: Public identity/appearance keys (`PORTFOLIO_*`) and `/content/*.json` file
 | `pnpm typecheck`          | Run TypeScript strict type checking (`tsc --noEmit`)                            |
 | `pnpm lint`               | Run ESLint                                                                      |
 | `pnpm test:e2e`           | Run Playwright + axe-core end-to-end tests                                      |
+# portfolio
