@@ -1,12 +1,66 @@
 {
   "slug": "drum",
   "name": "DRUM — Sustainable Navigation",
-  "summary": "",
-  "tech": [],
+  "summary": "Research-driven urban mobility platform built at MUST Lab, IIT Kharagpur that computes eco-aware Android navigation routes optimizing air quality exposure and energy use.",
+  "thumbnail": "",
+  "tech": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Go",
+    "GraphHopper",
+    "Mapbox Navigation SDK",
+    "GeoJSON",
+    "REST APIs"
+  ],
   "links": {
     "live": "",
     "github": ""
   },
   "featured": true,
-  "order": 4
+  "order": 5,
+  "year": 2026,
+  "details": {
+    "tagline": "Dynamic Route Planning for Urban Green Mobility",
+    "role": "Android & Navigation Integration · MUST Lab, IIT Kharagpur",
+    "overview": "DRUM is a research-driven urban mobility system developed at MUST Lab, IIT Kharagpur that extends navigation beyond distance and travel time to incorporate air pollution exposure and estimated energy consumption. Within this broader research framework (covering Shortest, Fastest, LEAP, LECR, and Suggested routes), I built Android navigation integration in Kotlin and Jetpack Compose using the Mapbox Navigation SDK.",
+    "sections": [
+      {
+        "heading": "Engineering Focus",
+        "bullets": [
+          "Android Development: built mobile navigation screens and state integration using Kotlin and Jetpack Compose.",
+          "Custom Route Integration: mapped backend-generated route geometry from a Go and GraphHopper routing stack into GeoJSON and REST API flows.",
+          "Navigation Systems: integrated Mapbox Navigation SDK for interactive route visualization and turn-by-turn guidance.",
+          "Navigation Testing: ran Android Emulator GPS route playback to verify saved routes, waypoint progression, and instruction updates."
+        ]
+      },
+      {
+        "heading": "Engineering Challenge",
+        "highlights": [
+          {
+            "title": "Custom Backend Routing vs. SDK Rerouting",
+            "detail": "Bridged backend-computed eco-routes with Mapbox SDK-managed navigation state, handling custom route geometry, location updates, and rerouting behavior so turn-by-turn guidance stays aligned with the custom path."
+          }
+        ]
+      },
+      {
+        "heading": "Route Modes in Research Framework",
+        "bullets": [
+          "Shortest & Fastest baseline routes",
+          "LEAP — Least Exposure to Air Pollution",
+          "LECR — Least Energy Consumption Route & Suggested eco-aware routes"
+        ]
+      }
+    ],
+    "fullTech": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Mapbox Navigation SDK",
+      "Go",
+      "GraphHopper",
+      "GeoJSON",
+      "REST APIs",
+      "Android Emulator GPS Playback"
+    ],
+    "statusNote": "Completed research internship work at MUST Lab, IIT Kharagpur (Mar–May 2026) focusing on Android software development and custom navigation integration."
+  }
 }

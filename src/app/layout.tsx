@@ -4,22 +4,22 @@ import { getThemeInitScript } from "@/config/theme";
 import { getSiteConfig } from "@/lib/config";
 import "./globals.css";
 
-export function generateMetadata(): Metadata {
-  const config = getSiteConfig();
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await getSiteConfig();
   return {
-    title: `${config.identity.name} — ${config.identity.designation}`,
+    title: config.identity.name,
     description: config.identity.description,
     metadataBase: config.identity.websiteUrl ? new URL(config.identity.websiteUrl) : undefined,
     openGraph: {
-      title: `${config.identity.name} — ${config.identity.designation}`,
+      title: config.identity.name,
       description: config.identity.description,
       type: "website",
     },
   };
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  const config = getSiteConfig();
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const config = await getSiteConfig();
   const fonts = getActiveFontConfig();
   const defaultTheme = config.appearance.defaultTheme;
 

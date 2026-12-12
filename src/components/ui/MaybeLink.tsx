@@ -5,6 +5,7 @@ interface MaybeLinkProps {
   hideUnconfigured?: boolean;
   external?: boolean;
   className?: string;
+  activeClassName?: string;
   inertClassName?: string;
   title?: string;
   unconfiguredTitle?: string;
@@ -21,6 +22,7 @@ export function MaybeLink({
   hideUnconfigured = false,
   external = false,
   className = "",
+  activeClassName = "",
   inertClassName = "",
   title,
   unconfiguredTitle = "Not configured yet",
@@ -47,6 +49,8 @@ export function MaybeLink({
     );
   }
 
+  const activeClasses = `${className} ${activeClassName}`.trim();
+
   if (external) {
     return (
       <a
@@ -55,7 +59,7 @@ export function MaybeLink({
         rel="noopener noreferrer"
         title={title}
         aria-label={ariaLabel}
-        className={className}
+        className={activeClasses}
       >
         {children}
       </a>
@@ -63,7 +67,7 @@ export function MaybeLink({
   }
 
   return (
-    <a href={cleanHref} title={title} aria-label={ariaLabel} className={className}>
+    <a href={cleanHref} title={title} aria-label={ariaLabel} className={activeClasses}>
       {children}
     </a>
   );

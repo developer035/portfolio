@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as nextEnv from "@next/env";
-import { getMailConfig, getSiteConfig } from "../src/lib/config";
-import { loadPortfolioContent } from "../src/lib/content";
+import { getLocalSiteConfig, getMailConfig } from "../src/lib/config";
+import { loadLocalPortfolioContent } from "../src/lib/content";
+import { isMongoConfigured } from "../src/lib/db/mongo";
 import { getBrandIcon } from "../src/lib/icons";
+import { isR2Configured } from "../src/lib/media/r2";
 
 const loadEnvConfig =
   nextEnv.loadEnvConfig ??
@@ -19,9 +21,9 @@ function main() {
   const rootDir = process.cwd();
   loadEnvConfig(rootDir, process.env.NODE_ENV !== "production");
 
-  const site = getSiteConfig(rootDir);
+  const site = getLocalSiteConfig(rootDir);
   const mail = getMailConfig(rootDir);
-  const content = loadPortfolioContent(rootDir);
+  const content = loadLocalPortfolioContent(rootDir);
 
   const missingEnv: string[] = [];
   const missingAssets: string[] = [];
@@ -129,6 +131,21 @@ function main() {
       "- [ ] `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET` — Optional Cloudflare Turnstile spam check is currently off"
     );
   }
+  if (!isMongoConfigured()) {
+    missingEnv.push(
+      "- [ ] `MONGODB_URI` — Not set yet; portfolio serves local `/content/*.json` fallback until configured"
+    );
+  }
+  if (!isR2Configured()) {
+    missingEnv.push(
+      "- [ ] `R2_ACCOUNT_ID` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` / `R2_BUCKET_NAME` / `R2_PUBLIC_URL` — Not set yet; media uploads require Cloudflare R2 credentials"
+    );
+  }
+  if (!process.env.ADMIN_API_SECRET?.trim()) {
+    missingEnv.push(
+      "- [ ] `ADMIN_API_SECRET` — Not set yet; `/api/admin/*` endpoints remain locked until configured"
+    );
+  }
 
   for (const project of content.allProjects) {
     const fileLabel = `content/projects/${project.slug}.json`;
@@ -175,6 +192,18 @@ function main() {
     }
   }
 
+  let stackItemCount = 0;
+  for (const category of content.stack) {
+    for (const skill of category.items) {
+      stackItemCount += 1;
+      if (skill.icon && !getBrandIcon(skill.icon)) {
+        missingContent.push(
+          `- [ ] \`content/stack.json\` (${category.key}/${skill.key}) — Unknown icon \`${skill.icon}\` (renders text-only chip)`
+        );
+      }
+    }
+  }
+
   const lines: string[] = [
     "# Portfolio Configuration & Asset TODO Report",
     "",
@@ -205,7 +234,7 @@ function main() {
   fs.writeFileSync(path.join(rootDir, "TODO_REPORT.md"), lines.join("\n"), "utf8");
 
   console.log(
-    `✓ Validated config & content (${site.socialLinks.length} socials, ${content.allProjects.length} projects, ${content.experience.length} experience, ${content.achievements.length} achievements, ${content.stack.length} stack items).`
+    `✓ Validated config & content (${site.socialLinks.length} socials, ${content.allProjects.length} projects, ${content.experience.length} experience, ${content.achievements.length} achievements, ${stackItemCount} stack items across ${content.stack.length} categories).`
   );
   console.log("✓ Wrote TODO_REPORT.md");
 }

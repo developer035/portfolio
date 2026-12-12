@@ -1,68 +1,207 @@
 [
   {
-    "key": "android",
-    "label": "Android",
-    "icon": "android",
-    "group": "mobile"
+    "key": "languages",
+    "label": "Languages",
+    "items": [
+      {
+        "key": "kotlin",
+        "label": "Kotlin",
+        "icon": "kotlin"
+      },
+      {
+        "key": "java",
+        "label": "Java",
+        "icon": "java"
+      },
+      {
+        "key": "javascript",
+        "label": "JavaScript",
+        "icon": "javascript"
+      },
+      {
+        "key": "python",
+        "label": "Python",
+        "icon": "python"
+      },
+      {
+        "key": "go",
+        "label": "Go",
+        "icon": "go"
+      },
+      {
+        "key": "cpp",
+        "label": "C++",
+        "icon": "cplusplus"
+      },
+      {
+        "key": "csharp",
+        "label": "C#"
+      }
+    ]
   },
   {
-    "key": "kotlin",
-    "label": "Kotlin",
-    "icon": "kotlin",
-    "group": "mobile"
+    "key": "web-backend",
+    "label": "Web & Backend",
+    "items": [
+      {
+        "key": "react",
+        "label": "React",
+        "icon": "react"
+      },
+      {
+        "key": "nextjs",
+        "label": "Next.js",
+        "icon": "nextdotjs"
+      },
+      {
+        "key": "nodejs",
+        "label": "Node.js",
+        "icon": "nodedotjs"
+      },
+      {
+        "key": "expressjs",
+        "label": "Express.js",
+        "icon": "express"
+      },
+      {
+        "key": "springboot",
+        "label": "Spring Boot",
+        "icon": "springboot"
+      },
+      {
+        "key": "fastapi",
+        "label": "FastAPI",
+        "icon": "fastapi"
+      }
+    ]
   },
   {
-    "key": "react",
-    "label": "React",
-    "icon": "react",
-    "group": "web"
+    "key": "mobile-game",
+    "label": "Mobile & Game",
+    "items": [
+      {
+        "key": "android",
+        "label": "Android",
+        "icon": "android"
+      },
+      {
+        "key": "jetpackcompose",
+        "label": "Jetpack Compose",
+        "icon": "jetpackcompose"
+      },
+      {
+        "key": "unity",
+        "label": "Unity",
+        "icon": "unity"
+      }
+    ]
   },
   {
-    "key": "nextjs",
-    "label": "Next.js",
-    "icon": "nextdotjs",
-    "group": "web"
+    "key": "databases",
+    "label": "Databases",
+    "items": [
+      {
+        "key": "mongodb",
+        "label": "MongoDB",
+        "icon": "mongodb"
+      },
+      {
+        "key": "postgresql",
+        "label": "PostgreSQL",
+        "icon": "postgresql"
+      },
+      {
+        "key": "firebase",
+        "label": "Firebase",
+        "icon": "firebase"
+      },
+      {
+        "key": "sqlite",
+        "label": "SQLite",
+        "icon": "sqlite"
+      },
+      {
+        "key": "clickhouse",
+        "label": "ClickHouse",
+        "icon": "clickhouse"
+      }
+    ]
   },
   {
-    "key": "nodejs",
-    "label": "Node.js",
-    "icon": "nodedotjs",
-    "group": "backend"
+    "key": "cloud-devops",
+    "label": "Cloud & DevOps",
+    "items": [
+      {
+        "key": "docker",
+        "label": "Docker",
+        "icon": "docker"
+      },
+      {
+        "key": "kubernetes",
+        "label": "Kubernetes",
+        "icon": "kubernetes"
+      },
+      {
+        "key": "git",
+        "label": "Git",
+        "icon": "git"
+      },
+      {
+        "key": "github",
+        "label": "GitHub",
+        "icon": "github"
+      },
+      {
+        "key": "githubactions",
+        "label": "GitHub Actions",
+        "icon": "githubactions"
+      },
+      {
+        "key": "googlecloud",
+        "label": "Google Cloud",
+        "icon": "googlecloud"
+      },
+      {
+        "key": "cloudflare",
+        "label": "Cloudflare",
+        "icon": "cloudflare"
+      },
+      {
+        "key": "aws",
+        "label": "AWS",
+        "icon": "aws"
+      },
+      {
+        "key": "vercel",
+        "label": "Vercel",
+        "icon": "vercel"
+      },
+      {
+        "key": "netlify",
+        "label": "Netlify",
+        "icon": "netlify"
+      },
+      {
+        "key": "railway",
+        "label": "Railway",
+        "icon": "railway"
+      }
+    ]
   },
   {
-    "key": "springboot",
-    "label": "Spring Boot",
-    "icon": "springboot",
-    "group": "backend"
-  },
-  {
-    "key": "go",
-    "label": "Go",
-    "icon": "go",
-    "group": "backend"
-  },
-  {
-    "key": "mongodb",
-    "label": "MongoDB",
-    "icon": "mongodb",
-    "group": "backend"
-  },
-  {
-    "key": "docker",
-    "label": "Docker",
-    "icon": "docker",
-    "group": "infra"
-  },
-  {
-    "key": "googlecloud",
-    "label": "Google Cloud",
-    "icon": "googlecloud",
-    "group": "infra"
-  },
-  {
-    "key": "cloudflarer2",
-    "label": "Cloudflare R2",
-    "icon": "cloudflare",
-    "group": "infra"
+    "key": "services",
+    "label": "Services & Auth",
+    "items": [
+      {
+        "key": "mapbox",
+        "label": "Mapbox",
+        "icon": "mapbox"
+      },
+      {
+        "key": "clerk",
+        "label": "Clerk",
+        "icon": "clerk"
+      }
+    ]
   }
 ]

@@ -59,6 +59,12 @@ All presets are loaded via `next/font/google` and self-hosted at build time with
 
 ---
 
+## 3b. Edit Tech Stack (`content/stack.json`)
+
+Skills in the right panel are driven entirely by `content/stack.json` — an array of category objects (`key`, `label`, optional `hidden`, and `items` with `key`, `label`, optional `icon`, optional `hidden`). Add, rename, reorder, or hide categories and skills directly in `content/stack.json` without editing any TypeScript files.
+
+---
+
 ## 4. Fill the Bottom-Left Slot
 
 The bottom-left region of the left rail (`<SidebarSlot />`) is reserved empty space (`min-height: 200px` on desktop) ready for media without layout shift.

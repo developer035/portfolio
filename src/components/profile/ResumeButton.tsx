@@ -20,8 +20,16 @@ export function ResumeButton({ resumePath, ownerName }: ResumeButtonProps) {
   const [sessionId, setSessionId] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const resumeUrl = encodeURI(resumePath);
-  const fileName = resumePath.split("/").filter(Boolean).pop() ?? "resume.pdf";
+  const trimmed = resumePath.trim();
+  const isRemote = trimmed.startsWith("https://") || trimmed.startsWith("http://");
+  const resumeUrl = isRemote ? trimmed : encodeURI(trimmed);
+  const rawSegment = trimmed.split("?")[0]?.split("/").filter(Boolean).pop() ?? "resume.pdf";
+  let fileName = rawSegment;
+  try {
+    fileName = decodeURIComponent(rawSegment);
+  } catch {
+    fileName = rawSegment;
+  }
 
   const handleOpen = useCallback(() => {
     setSessionId((prev) => prev + 1);

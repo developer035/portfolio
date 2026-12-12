@@ -4,6 +4,7 @@ import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Divider } from "@/components/ui/Divider";
+import { FormattedText } from "@/components/ui/FormattedText";
 import type { Project } from "@/lib/types";
 
 interface ProjectDialogProps {
@@ -134,7 +135,7 @@ export function ProjectDialog({ isOpen, sessionId, project, onClose }: ProjectDi
 
           <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
             <p className="font-body text-sm leading-relaxed text-[var(--text-muted)]">
-              {details.overview}
+              <FormattedText text={details.overview} />
             </p>
 
             {details.sections?.map((section) => (
@@ -145,7 +146,7 @@ export function ProjectDialog({ isOpen, sessionId, project, onClose }: ProjectDi
 
                 {section.body ? (
                   <p className="font-body text-sm leading-relaxed text-[var(--text-muted)]">
-                    {section.body}
+                    <FormattedText text={section.body} />
                   </p>
                 ) : null}
 
@@ -156,7 +157,9 @@ export function ProjectDialog({ isOpen, sessionId, project, onClose }: ProjectDi
                         <span aria-hidden="true" className="text-[var(--text-inert)]">
                           ·
                         </span>
-                        <span>{bullet}</span>
+                        <span>
+                          <FormattedText text={bullet} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -170,7 +173,7 @@ export function ProjectDialog({ isOpen, sessionId, project, onClose }: ProjectDi
                           {item.title}
                         </p>
                         <p className="font-body text-xs leading-relaxed text-[var(--text-muted)]">
-                          {item.detail}
+                          <FormattedText text={item.detail} />
                         </p>
                       </div>
                     ))}
@@ -199,7 +202,7 @@ export function ProjectDialog({ isOpen, sessionId, project, onClose }: ProjectDi
 
             {details.statusNote ? (
               <div className="border-l-2 border-[var(--accent)] pl-3 font-body text-xs leading-relaxed text-[var(--text-muted)]">
-                {details.statusNote}
+                <FormattedText text={details.statusNote} />
               </div>
             ) : null}
           </div>

@@ -13,14 +13,18 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate": "tsx scripts/validate-config.ts",
+    "seed:db": "tsx scripts/seed-db.ts",
     "new:project": "tsx scripts/new-project.ts",
     "optimize:images": "tsx scripts/optimize-images.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "@next/env": "^16.5.0",
     "framer-motion": "^15.0.1",
     "lucide-react": "^1.88.0",
+    "mongodb": "^7.10.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -74,12 +74,12 @@ export function ThemeToggle({ defaultTheme }: ThemeToggleProps) {
       aria-pressed={isLight}
       aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
       title={isLight ? "Switch to dark theme" : "Switch to light theme"}
-      className="inline-flex h-[54px] w-[54px] cursor-pointer items-center justify-center rounded-none bg-[var(--chip)] text-[var(--text)] transition-colors duration-150 hover:bg-[var(--hover)]"
+      className="inline-flex h-[27px] w-[27px] cursor-pointer items-center justify-center rounded-none bg-[var(--chip)] text-[var(--text)] transition-colors duration-150 hover:bg-[var(--hover)]"
     >
       {isLight ? (
-        <Moon className="h-[21px] w-[21px] shrink-0" aria-hidden="true" />
+        <Moon className="h-3 w-3 shrink-0" aria-hidden="true" />
       ) : (
-        <Sun className="h-[21px] w-[21px] shrink-0" aria-hidden="true" />
+        <Sun className="h-3 w-3 shrink-0" aria-hidden="true" />
       )}
     </button>
   );
