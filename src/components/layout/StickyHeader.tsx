@@ -46,7 +46,7 @@ export function StickyHeaderShell({ ownerName, children }: StickyHeaderShellProp
   return (
     <StickyVisibilityContext.Provider value={isProfileHireVisible}>
       {/* Zero-height sticky layer prevents any document flow jump (CLS = 0) */}
-      <div className="sticky top-0 z-30 h-0 overflow-visible">
+      <div className="sticky top-[46px] z-30 h-0 overflow-visible lg:top-0">
         {showSticky ? (
           <m.header
             aria-label="Compact profile header"
