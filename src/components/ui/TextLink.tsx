@@ -24,8 +24,9 @@ export function TextLink({
       hideUnconfigured={hideUnconfigured}
       external={external}
       unconfiguredTitle={unconfiguredTitle}
-      className={`inline-flex items-center gap-1 font-heading text-xs font-medium text-[var(--link)] underline-offset-4 hover:underline ${className}`.trim()}
-      inertClassName="text-[var(--text-inert)] hover:no-underline"
+      className={`inline-flex items-center gap-1 font-heading text-xs font-medium underline-offset-4 transition-colors duration-150 ${className}`.trim()}
+      activeClassName="text-[var(--text-muted)] group-hover:text-[var(--link)] group-focus-within:text-[var(--link)] hover:underline"
+      inertClassName="hover:no-underline"
     >
       {children}
     </MaybeLink>

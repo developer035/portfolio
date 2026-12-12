@@ -3,26 +3,13 @@ import type { ReactNode } from "react";
 import { Avatar } from "@/components/profile/Avatar";
 import { Banner } from "@/components/profile/Banner";
 import { ResumeButton } from "@/components/profile/ResumeButton";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { MaybeLink } from "@/components/ui/MaybeLink";
 import type { SiteConfig } from "@/lib/types";
 
 interface ProfileInfoProps {
   config: SiteConfig;
   hireMeControl: ReactNode;
-}
-
-function renderAboutParagraph(paragraph: string) {
-  const parts = paragraph.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, idx) => {
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      return (
-        <strong key={idx} className="font-semibold text-[var(--text)]">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    return <span key={idx}>{part}</span>;
-  });
 }
 
 export function ProfileInfo({ config, hireMeControl }: ProfileInfoProps) {
@@ -68,7 +55,9 @@ export function ProfileInfo({ config, hireMeControl }: ProfileInfoProps) {
 
           <div className="mt-3 max-w-2xl space-y-2.5 font-body text-[15px] leading-relaxed text-[var(--text-muted)]">
             {identity.aboutParagraphs.map((paragraph, idx) => (
-              <p key={idx}>{renderAboutParagraph(paragraph)}</p>
+              <p key={idx}>
+                <FormattedText text={paragraph} />
+              </p>
             ))}
           </div>
 

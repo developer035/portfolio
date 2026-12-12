@@ -24,6 +24,7 @@ All items below are tracked without blocking the build; unconfigured links and b
 - [ ] `content/projects/drum.json` — `links.live` and `links.github` are both empty (render inert until configured)
 - [ ] `content/projects/drum.json` — Optional project `icon` path not set
 - [ ] `content/experience.json` (MUST Lab, IIT Kharagpur) — Optional `link` is empty
+- [ ] `content/stack.json` (cloud-devops/aws) — Unknown icon `aws` (renders text-only chip)
 
 ## Asset Budget Checks
 - [x] All present image assets are within Section 9 size budgets.

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { MaybeLink } from "@/components/ui/MaybeLink";
 import { formatDateRange } from "@/lib/format";
 import type { Experience } from "@/lib/types";
@@ -63,7 +64,7 @@ export function ExperienceItem({
 
       {item.summary ? (
         <p className="mt-2 font-body text-sm leading-relaxed text-[var(--text-muted)]">
-          {item.summary}
+          <FormattedText text={item.summary} />
         </p>
       ) : null}
     </article>

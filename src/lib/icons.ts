@@ -144,3 +144,9 @@ const BRAND_ICON_MAP: Record<string, BrandIconEntry> = {
 export function getBrandIcon(key: string): BrandIconEntry | null {
   return BRAND_ICON_MAP[key.toLowerCase()] ?? null;
 }
+
+export function listBrandIcons(): Array<BrandIconEntry & { key: string }> {
+  return Object.entries(BRAND_ICON_MAP)
+    .map(([key, entry]) => ({ key, ...entry }))
+    .sort((a, b) => a.title.localeCompare(b.title));
+}

@@ -1,6 +1,7 @@
 import { ArrowUpRight, Code2, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { ProjectRowTrigger } from "@/components/feed/ProjectRowTrigger";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { TechChip } from "@/components/ui/TechChip";
 import { TextLink } from "@/components/ui/TextLink";
 import type { Project } from "@/lib/types";
@@ -19,7 +20,7 @@ export function ProjectRow({ project, hideUnconfigured }: ProjectRowProps) {
 
   return (
     <article
-      className={`relative border-b border-[var(--divider)] px-4 py-5 transition-colors duration-150 hover:bg-[var(--hover)] sm:px-6 ${
+      className={`group relative border-b border-[var(--divider)] px-4 py-5 transition-colors duration-150 hover:bg-[var(--hover)] sm:px-6 ${
         hasDetails ? "cursor-pointer" : ""
       }`.trim()}
     >
@@ -58,7 +59,7 @@ export function ProjectRow({ project, hideUnconfigured }: ProjectRowProps) {
             {/* Concise summary */}
             {project.summary ? (
               <p className="mt-1.5 font-body text-sm leading-relaxed text-[var(--text-muted)]">
-                {project.summary}
+                <FormattedText text={project.summary} />
               </p>
             ) : !hideUnconfigured ? (
               <p className="mt-1.5 font-body text-sm italic text-[var(--text-inert)]">

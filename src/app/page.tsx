@@ -1,6 +1,7 @@
 import { ContactProvider } from "@/components/contact/ContactProvider";
 import { AchievementItem } from "@/components/feed/AchievementItem";
 import { ExperienceItem } from "@/components/feed/ExperienceItem";
+import { FeaturedMediaCard } from "@/components/feed/FeaturedMediaCard";
 import { ProjectDialogProvider } from "@/components/feed/ProjectDialogProvider";
 import { ProjectRow } from "@/components/feed/ProjectRow";
 import { Tabs } from "@/components/feed/Tabs";
@@ -13,20 +14,38 @@ import { ProfileInfo } from "@/components/profile/ProfileInfo";
 import { getSiteConfig } from "@/lib/config";
 import { loadPortfolioContent } from "@/lib/content";
 
-export default function HomePage() {
-  const config = getSiteConfig();
-  const content = loadPortfolioContent();
+export default async function HomePage() {
+  const config = await getSiteConfig();
+  const content = await loadPortfolioContent();
   const hideUnconfigured = config.appearance.hideUnconfigured;
 
   const featuredPanel = (
     <div>
-      {content.featuredProjects.length > 0 ? (
-        content.featuredProjects.map((project) => (
-          <ProjectRow key={project.slug} project={project} hideUnconfigured={hideUnconfigured} />
-        ))
+      {content.featuredFeed.length > 0 ? (
+        content.featuredFeed.map((entry) => {
+          if (entry.kind === "project") {
+            return (
+              <ProjectRow
+                key={entry.slug}
+                project={entry.project}
+                hideUnconfigured={hideUnconfigured}
+              />
+            );
+          }
+          if (entry.kind === "experience") {
+            return (
+              <ExperienceItem
+                key={entry.slug}
+                item={entry.experience}
+                hideUnconfigured={hideUnconfigured}
+              />
+            );
+          }
+          return <FeaturedMediaCard key={entry.slug} entry={entry} />;
+        })
       ) : (
         <p className="border-b border-[var(--divider)] px-4 py-8 font-body text-sm text-[var(--text-muted)] sm:px-6">
-          No featured projects configured yet.
+          No featured items configured yet.
         </p>
       )}
     </div>
