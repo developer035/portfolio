@@ -4,19 +4,12 @@ import { ViewAllButton } from "@/components/layout/ViewAllButton";
 import { HireMeButton } from "@/components/profile/HireMeButton";
 import { Divider } from "@/components/ui/Divider";
 import { TechChip } from "@/components/ui/TechChip";
-import type { Achievement, Experience, StackGroup, StackItem } from "@/lib/types";
-
-const STACK_GROUP_META: readonly { group: StackGroup; label: string }[] = [
-  { group: "mobile", label: "Mobile" },
-  { group: "web", label: "Web" },
-  { group: "backend", label: "Backend" },
-  { group: "infra", label: "Infra" },
-];
+import type { Achievement, Experience, StackCategory } from "@/lib/types";
 
 interface RightColumnProps {
   experience: Experience[];
   achievements: Achievement[];
-  stack: StackItem[];
+  stack: StackCategory[];
   hideUnconfigured: boolean;
 }
 
@@ -67,23 +60,18 @@ export function RightColumn({
         </h2>
 
         <div className="space-y-3">
-          {STACK_GROUP_META.map(({ group, label }) => {
-            const items = stack.filter((item) => item.group === group);
-            if (items.length === 0) return null;
-
-            return (
-              <div key={group}>
-                <p className="mb-1.5 font-heading text-[11px] font-medium tracking-wide text-[var(--text-muted)] uppercase">
-                  {label}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {items.map((item) => (
-                    <TechChip key={item.key} label={item.label} iconKey={item.icon} />
-                  ))}
-                </div>
+          {stack.map((category) => (
+            <div key={category.key}>
+              <p className="mb-1.5 font-heading text-[11px] font-medium tracking-wide text-[var(--text-muted)] uppercase">
+                {category.label}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {category.items.map((item) => (
+                  <TechChip key={item.key} label={item.label} iconKey={item.icon} />
+                ))}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 

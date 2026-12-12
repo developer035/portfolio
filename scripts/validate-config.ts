@@ -175,6 +175,18 @@ function main() {
     }
   }
 
+  let stackItemCount = 0;
+  for (const category of content.stack) {
+    for (const skill of category.items) {
+      stackItemCount += 1;
+      if (skill.icon && !getBrandIcon(skill.icon)) {
+        missingContent.push(
+          `- [ ] \`content/stack.json\` (${category.key}/${skill.key}) — Unknown icon \`${skill.icon}\` (renders text-only chip)`
+        );
+      }
+    }
+  }
+
   const lines: string[] = [
     "# Portfolio Configuration & Asset TODO Report",
     "",
@@ -205,7 +217,7 @@ function main() {
   fs.writeFileSync(path.join(rootDir, "TODO_REPORT.md"), lines.join("\n"), "utf8");
 
   console.log(
-    `✓ Validated config & content (${site.socialLinks.length} socials, ${content.allProjects.length} projects, ${content.experience.length} experience, ${content.achievements.length} achievements, ${content.stack.length} stack items).`
+    `✓ Validated config & content (${site.socialLinks.length} socials, ${content.allProjects.length} projects, ${content.experience.length} experience, ${content.achievements.length} achievements, ${stackItemCount} stack items across ${content.stack.length} categories).`
   );
   console.log("✓ Wrote TODO_REPORT.md");
 }

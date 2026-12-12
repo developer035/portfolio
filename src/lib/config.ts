@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { loadSocials } from "@/lib/content";
+import { loadAbout, loadSocials } from "@/lib/content";
 import { MailEnvSchema, SiteEnvSchema, formatZodError } from "@/lib/schema";
 import type { MailConfig, MediaAsset, SiteConfig, SocialLink } from "@/lib/types";
 
@@ -8,7 +8,7 @@ const DEFAULT_PUBLIC_ENV: Record<string, string> = {
   PORTFOLIO_NAME: "Rohan Tewari",
   PORTFOLIO_HANDLE: "@rohantewari.dev",
   PORTFOLIO_DESIGNATION: "Full-Stack & Android Developer",
-  PORTFOLIO_HEADLINE: "Builder · Full-Stack & Android Developer",
+  PORTFOLIO_HEADLINE: "",
   PORTFOLIO_DESCRIPTION:
     "I build end-to-end products — from Android apps to scalable web platforms and cloud infrastructure.",
   PORTFOLIO_EDUCATION: "IIIT Sonepat · B.Tech IT (2024–2028)",
@@ -179,6 +179,8 @@ export function getSiteConfig(rootDir: string = process.cwd()): SiteConfig {
   );
 
   const socialLinks: SocialLink[] = loadSocials(rootDir);
+  const about = loadAbout(rootDir);
+  const aboutDescription = about.paragraphs.join(" ").replace(/\*\*/g, "");
 
   return {
     identity: {
@@ -186,7 +188,8 @@ export function getSiteConfig(rootDir: string = process.cwd()): SiteConfig {
       handle: data.PORTFOLIO_HANDLE,
       designation: data.PORTFOLIO_DESIGNATION,
       headline: data.PORTFOLIO_HEADLINE,
-      description: data.PORTFOLIO_DESCRIPTION,
+      description: aboutDescription,
+      aboutParagraphs: about.paragraphs,
       education: data.PORTFOLIO_EDUCATION,
       website: data.PORTFOLIO_WEBSITE,
       websiteUrl: normalizeWebsiteUrl(data.PORTFOLIO_WEBSITE),

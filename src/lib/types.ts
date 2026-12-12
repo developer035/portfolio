@@ -29,6 +29,7 @@ export interface SiteConfig {
     designation: string;
     headline: string;
     description: string;
+    aboutParagraphs: string[];
     education: string;
     website: string;
     websiteUrl: string;
@@ -131,13 +132,18 @@ export interface Achievement {
   icon?: AchievementIcon;
 }
 
-export type StackGroup = "mobile" | "web" | "backend" | "infra";
-
-export interface StackItem {
+export interface StackSkill {
   key: string;
   label: string;
-  icon: string;
-  group: StackGroup;
+  icon?: string;
+  hidden?: boolean;
+}
+
+export interface StackCategory {
+  key: string;
+  label: string;
+  hidden?: boolean;
+  items: StackSkill[];
 }
 
 export interface PortfolioContent {
@@ -145,7 +151,7 @@ export interface PortfolioContent {
   featuredProjects: Project[];
   experience: Experience[];
   achievements: Achievement[];
-  stack: StackItem[];
+  stack: StackCategory[];
 }
 
 export type FeedTabId = "featured" | "projects" | "experience" | "achievements";

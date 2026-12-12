@@ -1,0 +1,61 @@
+{
+  "slug": "sakura-chat",
+  "name": "Sakura Chat",
+  "summary": "Tree-based AI chat app with automatic tangent side-branching into floating windows, a parent-ancestor Context Inspector, and return summaries pinned back to main threads.",
+  "thumbnail": "",
+  "tech": ["Next.js", "React Flow", "Zustand", "Edge SSE", "Meta Muse Spark", "Tailwind CSS"],
+  "links": {
+    "live": "https://sakurachat.rohantewari.dev/",
+    "github": "https://github.com/developer035/sakura-chat"
+  },
+  "featured": true,
+  "order": 3,
+  "status": "live",
+  "details": {
+    "tagline": "Tree-Structured AI Chat with Auto Side-Branching",
+    "role": "Solo Build · Meta Global AI Developer Hackathon (Indie Track)",
+    "overview": "Sakura Chat represents every user prompt and AI response as an interactive node in a visual conversation tree. Built for the Meta Global AI Developer Hackathon (Indie track), it combines three workflows linear chat apps lack: automatic tangent detection into floating side windows, an ancestor Context Inspector with per-node exclusion switches, and one-line return summaries pinned back to parent nodes.",
+    "sections": [
+      {
+        "heading": "Core Differentiators",
+        "highlights": [
+          {
+            "title": "Auto Side-Branching Router",
+            "detail": "Classifies incoming messages via Muse Spark (temperature 0, JSON) as continue, tangent, or new_topic — automatically opening tangents in draggable floating windows with an undo-to-main toast."
+          },
+          {
+            "title": "Ancestor Context Inspector",
+            "detail": "Every node inherits only its root-to-parent path (never siblings), compacted past a 30k-token budget using stored node summaries, with per-ancestor toggles to exclude context."
+          },
+          {
+            "title": "Pinned Return Summaries",
+            "detail": "Closing a floating side-branch window offers a concise summary pinned directly to the parent node card so insights from side explorations stay visible."
+          }
+        ]
+      },
+      {
+        "heading": "Architecture & UX",
+        "bullets": [
+          "Graph & Floating Windows: @xyflow/react + @dagrejs/dagre left-to-right tree layout paired with draggable/resizable react-rnd side windows (up to 3 cascaded) and clickable breadcrumbs.",
+          "Local-First State & Streaming: Zustand persisted to localStorage with JSON export/import, Edge-runtime SSE proxy to Meta's Muse Spark API (eventsource-parser v3), and rAF token batching.",
+          "Kawaii Identity & Mascot Cast: Custom SVG/CSS mascot cast (Mochi, Boba, Pip) with state-driven animations replacing spinners, paired with ?demo=1 canned tree fallback mode."
+        ]
+      }
+    ],
+    "fullTech": [
+      "Next.js (App Router)",
+      "TypeScript",
+      "Edge Runtime",
+      "Meta Muse Spark (muse-spark-1.3)",
+      "@xyflow/react",
+      "@dagrejs/dagre",
+      "Zustand",
+      "react-rnd",
+      "Tailwind CSS",
+      "Framer Motion",
+      "react-markdown",
+      "eventsource-parser"
+    ],
+    "statusNote": "Live at sakurachat.rohantewari.dev with source on GitHub; includes local-first localStorage persistence, JSON export/import, and ?demo=1 seeded demo mode."
+  }
+}

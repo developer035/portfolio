@@ -20,10 +20,10 @@ const envBooleanSchema = z
 export const SiteEnvSchema = z.object({
   PORTFOLIO_NAME: z.string().trim().min(1, "PORTFOLIO_NAME cannot be empty"),
   PORTFOLIO_HANDLE: z.string().trim().min(1, "PORTFOLIO_HANDLE cannot be empty"),
-  PORTFOLIO_DESIGNATION: z.string().trim().min(1, "PORTFOLIO_DESIGNATION cannot be empty"),
-  PORTFOLIO_HEADLINE: z.string().trim().min(1, "PORTFOLIO_HEADLINE cannot be empty"),
-  PORTFOLIO_DESCRIPTION: z.string().trim().min(1, "PORTFOLIO_DESCRIPTION cannot be empty"),
-  PORTFOLIO_EDUCATION: z.string().trim().min(1, "PORTFOLIO_EDUCATION cannot be empty"),
+  PORTFOLIO_DESIGNATION: z.string().trim(),
+  PORTFOLIO_HEADLINE: z.string().trim(),
+  PORTFOLIO_DESCRIPTION: z.string().trim(),
+  PORTFOLIO_EDUCATION: z.string().trim(),
   PORTFOLIO_WEBSITE: z.string().trim(),
   PORTFOLIO_AVAILABILITY_TEXT: z.string().trim(),
   PORTFOLIO_AVAILABILITY_SHOW: envBooleanSchema,
@@ -144,16 +144,39 @@ export const AchievementSchema = z
 
 export const AchievementListSchema = z.array(AchievementSchema);
 
-export const StackItemSchema = z
+export const StackSkillSchema = z
   .object({
-    key: z.string().trim().min(1),
-    label: z.string().trim().min(1),
-    icon: z.string().trim().min(1),
-    group: z.enum(["mobile", "web", "backend", "infra"]),
+    key: z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9-]+$/, "key must use lowercase alphanumeric characters and hyphens only"),
+    label: z.string().trim().min(1, "Skill label is required"),
+    icon: z.string().trim().min(1).optional(),
+    hidden: z.boolean().optional(),
   })
   .strict();
 
-export const StackListSchema = z.array(StackItemSchema);
+export const StackCategorySchema = z
+  .object({
+    key: z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9-]+$/, "key must use lowercase alphanumeric characters and hyphens only"),
+    label: z.string().trim().min(1, "Category label is required"),
+    hidden: z.boolean().optional(),
+    items: z.array(StackSkillSchema),
+  })
+  .strict();
+
+export const StackListSchema = z.array(StackCategorySchema);
+
+export const AboutSchema = z
+  .object({
+    paragraphs: z
+      .array(z.string().trim().min(1))
+      .min(1, "At least one about paragraph is required"),
+  })
+  .strict();
 
 export const SocialItemSchema = z
   .object({

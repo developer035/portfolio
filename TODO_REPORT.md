@@ -10,20 +10,17 @@ All items below are tracked without blocking the build; unconfigured links and b
 - [x] All media assets present.
 
 ## Contact & Spam Protection Secrets
-- [ ] `MAIL_API_KEY` — Empty; contact form POST `/api/contact` returns graceful error and points visitors to `mailto:` fallback until configured
-- [ ] `MAIL_FROM` — Empty; set a verified sender address (e.g. `Portfolio <noreply@rohantewari.dev>`) for Resend
 - [ ] `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET` — Optional Cloudflare Turnstile spam check is currently off
 
 ## Content Gaps (`/content`)
 - [ ] `content/projects/tiny-vercel.json` — Optional project `icon` path not set
 - [ ] `content/projects/tiny-wispr.json` — `links.live` and `links.github` are both empty (render inert until configured)
 - [ ] `content/projects/tiny-wispr.json` — Optional project `icon` path not set
+- [ ] `content/projects/sakura-chat.json` — Optional project `icon` path not set
 - [ ] `content/projects/hithobus.json` — `summary` is empty (add project description from brief)
 - [ ] `content/projects/hithobus.json` — `tech` array is empty (add tech tags from brief)
 - [ ] `content/projects/hithobus.json` — `links.live` and `links.github` are both empty (render inert until configured)
 - [ ] `content/projects/hithobus.json` — Optional project `icon` path not set
-- [ ] `content/projects/drum.json` — `summary` is empty (add project description from brief)
-- [ ] `content/projects/drum.json` — `tech` array is empty (add tech tags from brief)
 - [ ] `content/projects/drum.json` — `links.live` and `links.github` are both empty (render inert until configured)
 - [ ] `content/projects/drum.json` — Optional project `icon` path not set
 - [ ] `content/experience.json` (MUST Lab, IIT Kharagpur) — Optional `link` is empty

@@ -11,6 +11,20 @@ interface ProfileInfoProps {
   hireMeControl: ReactNode;
 }
 
+function renderAboutParagraph(paragraph: string) {
+  const parts = paragraph.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[var(--text)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 export function ProfileInfo({ config, hireMeControl }: ProfileInfoProps) {
   const { identity, contact, appearance, assets } = config;
   const resumeHref = contact.resumeExists ? contact.resumePath : "";
@@ -45,27 +59,27 @@ export function ProfileInfo({ config, hireMeControl }: ProfileInfoProps) {
           </div>
         </div>
 
-        {/* Name, handle, headline, bio, education */}
+        {/* Name, handle, bio, education */}
         <div className="mt-4">
           <h1 className="font-heading text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
             {identity.name}
           </h1>
           <p className="mt-0.5 font-heading text-sm text-[var(--text-muted)]">{identity.handle}</p>
 
-          <p className="mt-3 font-heading text-sm font-medium text-[var(--text)]">
-            {identity.headline}
-          </p>
-
-          <p className="mt-2 max-w-2xl font-body text-[15px] leading-relaxed text-[var(--text-muted)]">
-            {identity.description}
-          </p>
-
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-1.5 font-heading">
-              <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{identity.education}</span>
-            </span>
+          <div className="mt-3 max-w-2xl space-y-2.5 font-body text-[15px] leading-relaxed text-[var(--text-muted)]">
+            {identity.aboutParagraphs.map((paragraph, idx) => (
+              <p key={idx}>{renderAboutParagraph(paragraph)}</p>
+            ))}
           </div>
+
+          {identity.education ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1.5 font-heading">
+                <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{identity.education}</span>
+              </span>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

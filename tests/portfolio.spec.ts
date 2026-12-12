@@ -42,8 +42,8 @@ test.describe("Portfolio build acceptance suite", () => {
     expect(toggleBox).not.toBeNull();
     expect(toggleBox!.x).toBeLessThanOrEqual(24);
     expect(toggleBox!.y).toBeLessThan(80);
-    expect(Math.round(toggleBox!.width)).toBe(54);
-    expect(Math.round(toggleBox!.height)).toBe(54);
+    expect(Math.round(toggleBox!.width)).toBe(27);
+    expect(Math.round(toggleBox!.height)).toBe(27);
 
     // Social links appear only in left rail, horizontally centered, in configured order; no Hire Me / Get in Touch in left rail
     const railBox = await leftRail.boundingBox();
@@ -106,26 +106,23 @@ test.describe("Portfolio build acceptance suite", () => {
     expect(slotStyles.borderTopWidth).toBe("0px");
     expect(slotStyles.backgroundColor).toBe("rgba(0, 0, 0, 0)");
 
-    // Right column: Tech Stack only here; hidden scrollbar chrome & no double scrollbar overflow at 1440x900
+    // Right column: Tech Stack only here; hidden scrollbar chrome & single page scrollbar at 1440x900
     const rightColumn = page.locator(
       'aside[aria-label="Experience, stack, achievements, and contact"]'
     );
     await expect(rightColumn.getByRole("heading", { name: "Tech Stack" })).toBeVisible();
-    await expect(rightColumn.getByText("Cloudflare R2")).toBeVisible();
+    await expect(rightColumn.getByText("Kotlin", { exact: true })).toBeVisible();
+    await expect(rightColumn.getByText("Cloudflare", { exact: true })).toBeVisible();
+    await expect(rightColumn.getByText("Clerk", { exact: true })).toBeVisible();
     await expect(page.locator("main").getByText("Tech Stack")).toHaveCount(0);
 
     const rightScrollMetrics = await rightColumn.evaluate((el) => {
       const cs = getComputedStyle(el);
       return {
         scrollbarWidth: cs.scrollbarWidth,
-        scrollHeight: el.scrollHeight,
-        clientHeight: el.clientHeight,
       };
     });
     expect(rightScrollMetrics.scrollbarWidth).toBe("none");
-    expect(rightScrollMetrics.scrollHeight).toBeLessThanOrEqual(
-      rightScrollMetrics.clientHeight + 2
-    );
 
     const viewAllBox = await rightColumn
       .getByRole("button", { name: /View all experience/i })

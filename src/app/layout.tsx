@@ -7,11 +7,11 @@ import "./globals.css";
 export function generateMetadata(): Metadata {
   const config = getSiteConfig();
   return {
-    title: `${config.identity.name} — ${config.identity.designation}`,
+    title: config.identity.name,
     description: config.identity.description,
     metadataBase: config.identity.websiteUrl ? new URL(config.identity.websiteUrl) : undefined,
     openGraph: {
-      title: `${config.identity.name} — ${config.identity.designation}`,
+      title: config.identity.name,
       description: config.identity.description,
       type: "website",
     },

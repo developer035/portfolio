@@ -1,7 +1,6 @@
 import { ArrowUpRight, Code2, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { ProjectRowTrigger } from "@/components/feed/ProjectRowTrigger";
-import { MaybeLink } from "@/components/ui/MaybeLink";
 import { TechChip } from "@/components/ui/TechChip";
 import { TextLink } from "@/components/ui/TextLink";
 import type { Project } from "@/lib/types";
@@ -12,7 +11,6 @@ interface ProjectRowProps {
 }
 
 export function ProjectRow({ project, hideUnconfigured }: ProjectRowProps) {
-  const primaryUrl = project.links?.live || project.links?.github || "";
   const liveUrl = project.links?.live || "";
   const githubUrl = project.links?.github || "";
   const otherLinks = project.links?.other ?? [];
@@ -44,28 +42,11 @@ export function ProjectRow({ project, hideUnconfigured }: ProjectRowProps) {
           </div>
 
           <div className="min-w-0 flex-1">
-            {/* Header row: name + external indicator + optional metadata */}
+            {/* Header row: name + optional metadata */}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <h3 className="font-heading text-[15px] font-semibold tracking-tight text-[var(--text)]">
-                  {hasDetails ? <ProjectRowTrigger project={project} /> : project.name}
-                </h3>
-
-                <MaybeLink
-                  href={primaryUrl}
-                  hideUnconfigured={hideUnconfigured}
-                  external
-                  ariaLabel={
-                    primaryUrl
-                      ? `Open ${project.name} (opens in a new tab)`
-                      : `${project.name} link not configured yet`
-                  }
-                  className="relative z-10 inline-flex items-center text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text)]"
-                  inertClassName="text-[var(--text-inert)]"
-                >
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </MaybeLink>
-              </div>
+              <h3 className="min-w-0 font-heading text-[15px] font-semibold tracking-tight text-[var(--text)]">
+                {hasDetails ? <ProjectRowTrigger project={project} /> : project.name}
+              </h3>
 
               {project.status || project.year ? (
                 <span className="font-heading text-xs text-[var(--text-muted)]">

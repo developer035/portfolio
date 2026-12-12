@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
 import {
+  AboutSchema,
   AchievementListSchema,
   ExperienceListSchema,
   ProjectSchema,
@@ -15,7 +16,8 @@ import type {
   PortfolioContent,
   Project,
   SocialLink,
-  StackItem,
+  StackCategory,
+  StackSkill,
 } from "@/lib/types";
 
 function readAndValidateJson<T>(filePath: string, label: string, schema: z.ZodType<T>): T {
@@ -122,12 +124,53 @@ export function loadAchievements(rootDir: string = process.cwd()): Achievement[]
   );
 }
 
-export function loadStack(rootDir: string = process.cwd()): StackItem[] {
-  return readAndValidateJson(
+export function loadStack(rootDir: string = process.cwd()): StackCategory[] {
+  const raw = readAndValidateJson(
     path.join(rootDir, "content", "stack.json"),
     "content/stack.json",
     StackListSchema
   );
+
+  const seenCategoryKeys = new Set<string>();
+  const seenSkillKeys = new Set<string>();
+  const categories: StackCategory[] = [];
+
+  for (const category of raw) {
+    if (seenCategoryKeys.has(category.key)) {
+      throw new Error(
+        `Validation failed for content/stack.json:\n  - key: Duplicate category key "${category.key}"`
+      );
+    }
+    seenCategoryKeys.add(category.key);
+
+    const visibleItems: StackSkill[] = [];
+    for (const item of category.items) {
+      if (seenSkillKeys.has(item.key)) {
+        throw new Error(
+          `Validation failed for content/stack.json:\n  - key: Duplicate skill key "${item.key}"`
+        );
+      }
+      seenSkillKeys.add(item.key);
+
+      if (!item.hidden) {
+        visibleItems.push({
+          key: item.key,
+          label: item.label,
+          icon: item.icon,
+        });
+      }
+    }
+
+    if (!category.hidden && visibleItems.length > 0) {
+      categories.push({
+        key: category.key,
+        label: category.label,
+        items: visibleItems,
+      });
+    }
+  }
+
+  return categories;
 }
 
 export function loadSocials(rootDir: string = process.cwd()): SocialLink[] {
@@ -159,6 +202,14 @@ export function loadSocials(rootDir: string = process.cwd()): SocialLink[] {
   }
 
   return socials;
+}
+
+export function loadAbout(rootDir: string = process.cwd()): { paragraphs: string[] } {
+  return readAndValidateJson(
+    path.join(rootDir, "content", "about.json"),
+    "content/about.json",
+    AboutSchema
+  );
 }
 
 export function loadPortfolioContent(rootDir: string = process.cwd()): PortfolioContent {
