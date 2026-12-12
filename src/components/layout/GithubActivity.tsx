@@ -1,7 +1,7 @@
 "use client";
 
 import { GitHubCalendar } from "react-github-calendar";
-import { useSyncExternalStore } from "react";
+import { Suspense, useSyncExternalStore } from "react";
 import { THEME_CHANGE_EVENT, THEME_STORAGE_KEY } from "@/config/theme";
 import type { ThemeMode } from "@/lib/types";
 
@@ -57,13 +57,22 @@ export function GithubActivity({ username, defaultTheme, headingId }: GithubActi
         GitHub Activity
       </h2>
       <div className="min-w-0 overflow-x-auto border border-[var(--divider)] bg-[var(--bg-subtle)] p-2">
-        <GitHubCalendar
-          username={cleanUsername}
-          blockSize={4}
-          blockMargin={1}
-          fontSize={10}
-          colorScheme={colorScheme}
-        />
+        <Suspense
+          fallback={
+            <div
+              aria-hidden="true"
+              className="h-[72px] min-w-[520px] animate-pulse bg-[var(--divider)]/30"
+            />
+          }
+        >
+          <GitHubCalendar
+            username={cleanUsername}
+            blockSize={4}
+            blockMargin={1}
+            fontSize={10}
+            colorScheme={colorScheme}
+          />
+        </Suspense>
       </div>
     </section>
   );
