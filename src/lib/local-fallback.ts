@@ -462,6 +462,7 @@ export function getLocalSiteConfig(rootDir: string = process.cwd()): SiteConfig 
   return {
     identity: {
       name: data.PORTFOLIO_NAME,
+      browserTitle: data.PORTFOLIO_NAME,
       handle: data.PORTFOLIO_HANDLE,
       designation: data.PORTFOLIO_DESIGNATION,
       headline: data.PORTFOLIO_HEADLINE,
@@ -483,6 +484,9 @@ export function getLocalSiteConfig(rootDir: string = process.cwd()): SiteConfig 
       defaultTheme: data.PORTFOLIO_DEFAULT_THEME,
       hideUnconfigured: data.PORTFOLIO_HIDE_UNCONFIGURED,
     },
+    integrations: {
+      githubUsername: "",
+    },
     slot: {
       type: data.PORTFOLIO_SLOT_TYPE,
       src: data.PORTFOLIO_SLOT_SRC,
@@ -491,6 +495,10 @@ export function getLocalSiteConfig(rootDir: string = process.cwd()): SiteConfig 
     assets: {
       avatar: findLocalImageAsset(publicDir, "avatar"),
       banner: findLocalImageAsset(publicDir, "banner"),
+      favicon: {
+        src: "/favicon.ico",
+        isPlaceholder: false,
+      },
     },
     turnstileSiteKey: data.TURNSTILE_SITE_KEY,
   };

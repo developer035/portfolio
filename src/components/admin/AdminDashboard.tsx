@@ -247,6 +247,10 @@ export function AdminDashboard({ initialData, defaultTheme }: AdminDashboardProp
           nextSettings.media.avatarAssetId = asset.id;
           nextSettings.media.avatarUrl = asset.url;
           break;
+        case "favicon":
+          nextSettings.media.faviconAssetId = asset.id;
+          nextSettings.media.faviconUrl = asset.url;
+          break;
         case "banner":
           nextSettings.media.bannerAssetId = asset.id;
           nextSettings.media.bannerUrl = asset.url;

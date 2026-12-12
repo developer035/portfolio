@@ -7,11 +7,15 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   return {
-    title: config.identity.name,
+    title: config.identity.browserTitle || config.identity.name,
     description: config.identity.description,
     metadataBase: config.identity.websiteUrl ? new URL(config.identity.websiteUrl) : undefined,
+    icons: {
+      icon: config.assets.favicon.src,
+      shortcut: config.assets.favicon.src,
+    },
     openGraph: {
-      title: config.identity.name,
+      title: config.identity.browserTitle || config.identity.name,
       description: config.identity.description,
       type: "website",
     },

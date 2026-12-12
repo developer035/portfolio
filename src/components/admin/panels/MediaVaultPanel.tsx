@@ -50,6 +50,7 @@ interface R2BucketListing {
 
 const SLOT_OPTIONS: Array<{ value: MediaSlot; label: string; folderHint: string }> = [
   { value: "avatar", label: "Profile Avatar", folderHint: "profile/avatar/" },
+  { value: "favicon", label: "Browser Tab Icon", folderHint: "site/favicon/" },
   { value: "banner", label: "Profile Banner", folderHint: "profile/banner/" },
   {
     value: "banner_static",
@@ -120,6 +121,8 @@ export function MediaVaultPanel({
     switch (slot) {
       case "avatar":
         return siteSettings.media.avatarUrl;
+      case "favicon":
+        return siteSettings.media.faviconUrl;
       case "banner":
         return siteSettings.media.bannerUrl;
       case "banner_static":

@@ -13,6 +13,11 @@ const optionalUrlSchema = z.union([
 
 const optionalAssetPathSchema = z.union([z.literal(""), z.string().trim().min(1)]);
 
+const githubUsernameSchema = z
+  .string()
+  .trim()
+  .max(39, "GitHub usernames can be at most 39 characters");
+
 const envBooleanSchema = z
   .union([z.boolean(), z.enum(["true", "false", "1", "0", ""])])
   .transform((value) => value === true || value === "true" || value === "1");
@@ -220,6 +225,7 @@ export const SocialListSchema = z.array(SocialItemSchema);
 
 export const MediaSlotSchema = z.enum([
   "avatar",
+  "favicon",
   "banner",
   "banner_static",
   "resume",
@@ -233,6 +239,7 @@ export const SiteSettingsPatchSchema = z
     identity: z
       .object({
         name: z.string().trim().min(1).optional(),
+        browserTitle: z.string().trim().max(180).optional(),
         handle: z.string().trim().min(1).optional(),
         designation: z.string().trim().optional(),
         headline: z.string().trim().optional(),
@@ -254,6 +261,8 @@ export const SiteSettingsPatchSchema = z
         bannerStaticUrl: z.string().trim().optional(),
         resumeAssetId: z.string().trim().optional(),
         resumeUrl: z.string().trim().optional(),
+        faviconAssetId: z.string().trim().optional(),
+        faviconUrl: optionalAssetPathSchema.optional(),
       })
       .strict()
       .optional(),
@@ -269,6 +278,12 @@ export const SiteSettingsPatchSchema = z
       .object({
         defaultTheme: z.enum(["dark", "light"]).optional(),
         hideUnconfigured: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
+    integrations: z
+      .object({
+        githubUsername: githubUsernameSchema.optional(),
       })
       .strict()
       .optional(),

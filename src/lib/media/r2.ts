@@ -204,6 +204,8 @@ export function resolveR2Folder(slot: MediaSlot, entityKey?: string): string {
   switch (slot) {
     case "avatar":
       return "profile/avatar";
+    case "favicon":
+      return "site/favicon";
     case "banner":
       return "profile/banner";
     case "banner_static":

@@ -26,6 +26,7 @@ export interface MediaAsset {
 
 export type MediaSlot =
   | "avatar"
+  | "favicon"
   | "banner"
   | "banner_static"
   | "resume"
@@ -57,6 +58,7 @@ export interface MediaAssetRecord {
 export interface SiteConfig {
   identity: {
     name: string;
+    browserTitle: string;
     handle: string;
     designation: string;
     headline: string;
@@ -78,10 +80,14 @@ export interface SiteConfig {
     defaultTheme: ThemeMode;
     hideUnconfigured: boolean;
   };
+  integrations: {
+    githubUsername: string;
+  };
   slot: SlotConfig;
   assets: {
     avatar: MediaAsset;
     banner: MediaAsset;
+    favicon: MediaAsset;
   };
   turnstileSiteKey: string;
 }
@@ -89,6 +95,7 @@ export interface SiteConfig {
 export interface SiteSettingsData {
   identity: {
     name: string;
+    browserTitle: string;
     handle: string;
     designation: string;
     headline: string;
@@ -109,6 +116,8 @@ export interface SiteSettingsData {
     bannerStaticUrl: string;
     resumeAssetId?: string;
     resumeUrl: string;
+    faviconAssetId?: string;
+    faviconUrl: string;
   };
   contact: {
     email: string;
@@ -116,6 +125,9 @@ export interface SiteSettingsData {
   appearance: {
     defaultTheme: ThemeMode;
     hideUnconfigured: boolean;
+  };
+  integrations: {
+    githubUsername: string;
   };
   slot: SlotConfig;
   version: number;
