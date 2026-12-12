@@ -1,3 +1,4 @@
+import { GithubActivity } from "@/components/layout/GithubActivity";
 import { SidebarSlot } from "@/components/layout/SidebarSlot";
 import { SocialLinksNav } from "@/components/layout/SocialLinksNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -27,6 +28,12 @@ export function LeftRail({ config }: LeftRailProps) {
       <SocialLinksNav
         socialLinks={config.socialLinks}
         hideUnconfigured={appearance.hideUnconfigured}
+      />
+
+      <GithubActivity
+        username={config.integrations.githubUsername}
+        defaultTheme={appearance.defaultTheme}
+        headingId="left-rail-github-activity-heading"
       />
 
       {/* Reserved empty space bottom-left */}

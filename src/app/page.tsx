@@ -8,6 +8,7 @@ import { Tabs } from "@/components/feed/Tabs";
 import { LeftRail } from "@/components/layout/LeftRail";
 import { MobileTopBarAndDrawer } from "@/components/layout/MobileTopBarAndDrawer";
 import { RightColumn } from "@/components/layout/RightColumn";
+import { ScrollPrompt } from "@/components/layout/ScrollPrompt";
 import { StickyHeaderShell } from "@/components/layout/StickyHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { HireMeButton } from "@/components/profile/HireMeButton";
@@ -106,6 +107,8 @@ export default async function HomePage() {
                       <HireMeButton size="md" label="Hire Me" subject="Hiring" observeVisibility />
                     }
                   />
+
+                  <ScrollPrompt direction="down" />
 
                   <Tabs
                     featuredPanel={featuredPanel}

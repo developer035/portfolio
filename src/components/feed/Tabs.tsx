@@ -2,6 +2,7 @@
 
 import { m, useReducedMotion } from "framer-motion";
 import type { KeyboardEvent, ReactNode } from "react";
+import { ScrollPrompt } from "@/components/layout/ScrollPrompt";
 import { FEED_TABS, setActiveTab, useActiveTab } from "@/lib/tabs";
 import type { FeedTabId } from "@/lib/types";
 
@@ -49,7 +50,11 @@ export function Tabs({
   }
 
   return (
-    <section aria-label="Portfolio feed" id="feed-tabs" className="scroll-mt-[56px]">
+    <section
+      aria-label="Portfolio feed"
+      id="feed-tabs"
+      className="scroll-mt-[98px] lg:scroll-mt-[56px]"
+    >
       <div
         role="tablist"
         aria-label="Portfolio sections"
@@ -103,6 +108,9 @@ export function Tabs({
                 transition={{ duration: prefersReduced ? 0 : 0.15 }}
               >
                 {panels[tab.id]}
+                <div className="flex min-h-[36vh] items-end justify-center px-4 pb-10 pt-16 sm:px-6">
+                  <ScrollPrompt direction="up" />
+                </div>
               </m.div>
             </div>
           );

@@ -173,6 +173,7 @@ export function buildDefaultSiteSettingsFromLocal(
   return {
     identity: {
       name: local.identity.name,
+      browserTitle: local.identity.name,
       handle: local.identity.handle,
       designation: local.identity.designation,
       headline: local.identity.headline,
@@ -189,6 +190,7 @@ export function buildDefaultSiteSettingsFromLocal(
       bannerUrl: local.assets.banner.src,
       bannerStaticUrl: local.assets.banner.staticSrc ?? "",
       resumeUrl: local.contact.resumeExists ? local.contact.resumePath : "",
+      faviconUrl: "/favicon.ico",
     },
     contact: {
       email: local.contact.email,
@@ -196,6 +198,9 @@ export function buildDefaultSiteSettingsFromLocal(
     appearance: {
       defaultTheme: local.appearance.defaultTheme,
       hideUnconfigured: local.appearance.hideUnconfigured,
+    },
+    integrations: {
+      githubUsername: "",
     },
     slot: {
       type: local.slot.type,
@@ -288,6 +293,7 @@ function buildPublicSiteConfigFromDocs(
   return {
     identity: {
       name: settings.identity.name,
+      browserTitle: settings.identity.browserTitle?.trim() || settings.identity.name,
       handle: settings.identity.handle,
       designation: settings.identity.designation,
       headline: settings.identity.headline,
@@ -309,6 +315,9 @@ function buildPublicSiteConfigFromDocs(
       defaultTheme: settings.appearance.defaultTheme,
       hideUnconfigured: settings.appearance.hideUnconfigured,
     },
+    integrations: {
+      githubUsername: settings.integrations?.githubUsername?.trim() ?? "",
+    },
     slot: {
       type: settings.slot.type,
       src: settings.slot.src,
@@ -323,6 +332,10 @@ function buildPublicSiteConfigFromDocs(
         src: bannerSrc,
         staticSrc: bannerStaticSrc,
         isPlaceholder: bannerSrc ? bannerSrc.includes("placeholder") : true,
+      },
+      favicon: {
+        src: settings.media.faviconUrl?.trim() || "/favicon.ico",
+        isPlaceholder: false,
       },
     },
     turnstileSiteKey: process.env.TURNSTILE_SITE_KEY?.trim() ?? "",
@@ -549,7 +562,28 @@ export async function getSiteSettingsAdmin(): Promise<SiteSettingsData> {
 
   const clean = { ...doc } as Record<string, unknown>;
   delete clean._id;
-  return clean as unknown as SiteSettingsData;
+  return {
+    ...(clean as unknown as SiteSettingsData),
+    identity: {
+      ...(clean.identity as SiteSettingsData["identity"]),
+      browserTitle:
+        (clean.identity as { browserTitle?: unknown } | undefined)?.browserTitle
+          ?.toString()
+          .trim() || (clean.identity as { name: string }).name,
+    },
+    media: {
+      ...(clean.media as SiteSettingsData["media"]),
+      faviconUrl:
+        (clean.media as { faviconUrl?: unknown } | undefined)?.faviconUrl?.toString().trim() ||
+        "/favicon.ico",
+    },
+    integrations: {
+      githubUsername:
+        (clean.integrations as { githubUsername?: unknown } | undefined)?.githubUsername
+          ?.toString()
+          .trim() ?? "",
+    },
+  };
 }
 
 export interface SiteSettingsPatchInput {
@@ -558,6 +592,7 @@ export interface SiteSettingsPatchInput {
   media?: Partial<SiteSettingsData["media"]>;
   contact?: Partial<SiteSettingsData["contact"]>;
   appearance?: Partial<SiteSettingsData["appearance"]>;
+  integrations?: Partial<SiteSettingsData["integrations"]>;
   slot?: Partial<SiteSettingsData["slot"]>;
 }
 
@@ -576,13 +611,25 @@ export async function updateSiteSettingsAdmin(
 
   const nextVersion = (existingDoc?.version ?? 0) + 1;
   const nextData: SiteSettingsData = {
-    identity: { ...current.identity, ...patch.identity },
+    identity: {
+      ...current.identity,
+      browserTitle: current.identity.browserTitle ?? current.identity.name,
+      ...patch.identity,
+    },
     about: {
       paragraphs: patch.about?.paragraphs ?? current.about.paragraphs,
     },
-    media: { ...current.media, ...patch.media },
+    media: {
+      ...current.media,
+      faviconUrl: current.media.faviconUrl ?? "/favicon.ico",
+      ...patch.media,
+    },
     contact: { ...current.contact, ...patch.contact },
     appearance: { ...current.appearance, ...patch.appearance },
+    integrations: {
+      githubUsername: current.integrations?.githubUsername ?? "",
+      ...patch.integrations,
+    },
     slot: { ...current.slot, ...patch.slot },
     version: nextVersion,
     updatedAt: new Date().toISOString(),
@@ -1599,6 +1646,16 @@ export async function activateMediaAsset(
       );
       return { asset, updatedTarget: "site_settings.media.avatar" };
 
+    case "favicon":
+      await updateSiteSettingsAdmin(
+        { media: { faviconAssetId: asset.id, faviconUrl: asset.url } },
+        {
+          changeNote: options?.changeNote ?? `Activated favicon media v${asset.version}`,
+          skipRevalidate: options?.skipRevalidate,
+        }
+      );
+      return { asset, updatedTarget: "site_settings.media.favicon" };
+
     case "banner":
       await updateSiteSettingsAdmin(
         { media: { bannerAssetId: asset.id, bannerUrl: asset.url } },
@@ -1807,6 +1864,7 @@ export async function restoreSiteSnapshotById(snapshotId: string): Promise<SiteS
       media: bundle.siteSettings.media,
       contact: bundle.siteSettings.contact,
       appearance: bundle.siteSettings.appearance,
+      integrations: bundle.siteSettings.integrations,
       slot: bundle.siteSettings.slot,
     },
     { changeNote, skipRevalidate: true }

@@ -3,6 +3,7 @@
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Code2, Globe, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { GithubActivity } from "@/components/layout/GithubActivity";
 import { SidebarSlot } from "@/components/layout/SidebarSlot";
 import { SocialLinksNav } from "@/components/layout/SocialLinksNav";
 import { TechStackSection } from "@/components/layout/TechStackSection";
@@ -137,6 +138,11 @@ export function MobileTopBarAndDrawer({ config, stack }: MobileTopBarAndDrawerPr
                     <SocialLinksNav
                       socialLinks={config.socialLinks}
                       hideUnconfigured={config.appearance.hideUnconfigured}
+                    />
+                    <GithubActivity
+                      username={config.integrations.githubUsername}
+                      defaultTheme={config.appearance.defaultTheme}
+                      headingId="mobile-github-activity-heading"
                     />
                     <SidebarSlot slot={config.slot} />
                   </>

@@ -35,6 +35,7 @@ export function SiteSettingsPanel({
   const [paragraphs, setParagraphs] = useState<string[]>(settings.about.paragraphs);
   const [contactEmail, setContactEmail] = useState(settings.contact.email);
   const [appearance, setAppearance] = useState(settings.appearance);
+  const [integrations, setIntegrations] = useState(settings.integrations);
   const [slot, setSlot] = useState(settings.slot);
   const [media, setMedia] = useState(settings.media);
   const [changeNote, setChangeNote] = useState("");
@@ -84,6 +85,7 @@ export function SiteSettingsPanel({
           about: { paragraphs: cleanParagraphs },
           contact: { email: contactEmail },
           appearance,
+          integrations,
           slot,
           media,
           ...(changeNote.trim() ? { changeNote: changeNote.trim() } : {}),
@@ -120,6 +122,19 @@ export function SiteSettingsPanel({
               value={identity.name}
               onChange={(e) => setIdentity({ ...identity, name: e.target.value })}
               required
+            />
+          </AdminField>
+
+          <AdminField
+            label="Browser Tab Title"
+            htmlFor="site-browser-title"
+            hint="Shown in the browser tab; leave empty to use Display Name"
+          >
+            <AdminInput
+              id="site-browser-title"
+              value={identity.browserTitle}
+              onChange={(e) => setIdentity({ ...identity, browserTitle: e.target.value })}
+              placeholder={identity.name}
             />
           </AdminField>
 
@@ -162,6 +177,19 @@ export function SiteSettingsPanel({
               id="site-website"
               value={identity.website}
               onChange={(e) => setIdentity({ ...identity, website: e.target.value })}
+            />
+          </AdminField>
+
+          <AdminField
+            label="GitHub Username"
+            htmlFor="site-github-username"
+            hint="Used for the GitHub contribution calendar"
+          >
+            <AdminInput
+              id="site-github-username"
+              value={integrations.githubUsername}
+              onChange={(e) => setIntegrations({ ...integrations, githubUsername: e.target.value })}
+              placeholder="e.g. octocat"
             />
           </AdminField>
 
@@ -289,6 +317,19 @@ export function SiteSettingsPanel({
               id="media-resume-url"
               value={media.resumeUrl}
               onChange={(e) => setMedia({ ...media, resumeUrl: e.target.value })}
+            />
+          </AdminField>
+
+          <AdminField
+            label="Browser Tab Icon URL"
+            htmlFor="media-favicon-url"
+            hint="Optional direct URL; uploads can be managed in Media Vault"
+          >
+            <AdminInput
+              id="media-favicon-url"
+              value={media.faviconUrl}
+              onChange={(e) => setMedia({ ...media, faviconUrl: e.target.value })}
+              placeholder="/favicon.ico or https://..."
             />
           </AdminField>
         </div>
