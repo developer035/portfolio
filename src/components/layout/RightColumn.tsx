@@ -1,9 +1,9 @@
 import { AchievementItem } from "@/components/feed/AchievementItem";
 import { ExperienceItem } from "@/components/feed/ExperienceItem";
 import { ViewAllButton } from "@/components/layout/ViewAllButton";
+import { TechStackSection } from "@/components/layout/TechStackSection";
 import { HireMeButton } from "@/components/profile/HireMeButton";
 import { Divider } from "@/components/ui/Divider";
-import { TechChip } from "@/components/ui/TechChip";
 import type { Achievement, Experience, StackCategory } from "@/lib/types";
 
 interface RightColumnProps {
@@ -48,34 +48,11 @@ export function RightColumn({
         </div>
       </section>
 
-      <Divider className="my-3.5" />
-
-      {/* Tech Stack — appears ONLY here */}
-      <section aria-labelledby="right-stack-heading">
-        <h2
-          id="right-stack-heading"
-          className="mb-3 font-heading text-sm font-bold tracking-tight text-[var(--text)]"
-        >
-          Tech Stack
-        </h2>
-
-        <div className="space-y-3">
-          {stack.map((category) => (
-            <div key={category.key}>
-              <p className="mb-1.5 font-heading text-[11px] font-medium tracking-wide text-[var(--text-muted)] uppercase">
-                {category.label}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {category.items.map((item) => (
-                  <TechChip key={item.key} label={item.label} iconKey={item.icon} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <Divider className="my-3.5" />
+      <div className="hidden lg:block">
+        <Divider className="my-3.5" />
+        <TechStackSection stack={stack} headingId="right-stack-heading" />
+        <Divider className="my-3.5" />
+      </div>
 
       {/* Achievements (compact) */}
       <section aria-labelledby="right-achievements-heading">

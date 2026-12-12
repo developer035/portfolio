@@ -6,6 +6,7 @@ import { ProjectDialogProvider } from "@/components/feed/ProjectDialogProvider";
 import { ProjectRow } from "@/components/feed/ProjectRow";
 import { Tabs } from "@/components/feed/Tabs";
 import { LeftRail } from "@/components/layout/LeftRail";
+import { MobileTopBarAndDrawer } from "@/components/layout/MobileTopBarAndDrawer";
 import { RightColumn } from "@/components/layout/RightColumn";
 import { StickyHeaderShell } from "@/components/layout/StickyHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -94,6 +95,7 @@ export default async function HomePage() {
         <ProjectDialogProvider>
           <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
             <div className="grid w-full grid-cols-1 lg:grid-cols-[minmax(240px,1fr)_minmax(0,780px)_minmax(360px,1.2fr)]">
+              <MobileTopBarAndDrawer config={config} stack={content.stack} />
               <LeftRail config={config} />
 
               <main className="min-w-0 border-[var(--divider)] lg:border-x">
